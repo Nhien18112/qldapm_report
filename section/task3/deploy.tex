@@ -24,7 +24,7 @@ Ghép ba increment thành một bản phát hành duy nhất và đưa lên môi
 3 & Triển khai backend trên Render; đặt các khóa bí mật (database, mã hóa QR, email). & Kiểm tra sức khỏe hệ thống trả kết quả tốt.\\
 4 & Tạo tài khoản Quản trị viên đầu tiên rồi tắt chức năng tạo tự động. & Đăng nhập được; chức năng tạo tự động đã tắt.\\
 5 & Triển khai frontend trên Vercel, chuyển tiếp các yêu cầu API sang Render. & Đăng nhập, CSRF, đăng xuất hoạt động qua HTTPS.\\
-6 & Chạy luồng end-to-end và quét QR bằng điện thoại thật. & Không thực hiện (CR-05).\\
+6 & Chạy luồng end-to-end và quét QR bằng điện thoại thật. & Quét QR bằng điện thoại thật: đạt (QA, bản local và bản cloud). Luồng end-to-end đầy đủ: không thực hiện (CR-05).\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -48,7 +48,7 @@ Quản lý, tra cứu sự kiện & A05.2 & Hoàn thành; giới hạn khoa, nă
 Đăng ký, hủy, sức chứa & A07.1 & Hoàn thành.\\
 Danh sách chờ & A07.2 & Hoàn thành; đôn tự động khi hủy hoặc tăng sức chứa.\\
 Email thông báo & A07.3 & Hoàn thành 3 loại thư.\\
-Điểm danh QR & A09.1 & Hoàn thành; chưa thử trên điện thoại thật.\\
+Điểm danh QR & A09.1 & Hoàn thành; đã thử trên điện thoại thật (bản local và bản cloud).\\
 Điểm danh thủ công & A09.2 & Hoàn thành, có lý do và lịch sử.\\
 Báo cáo & A10.1 & Hoàn thành.\\
 Xuất dữ liệu & A10.2 & Chỉ CSV (CR-02).\\

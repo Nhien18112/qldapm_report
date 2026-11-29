@@ -14,9 +14,11 @@ I1 xây dựng nền tảng cho các increment sau: luồng từ khi Quản tr�
 
 \subsubsection{Kế hoạch chi tiết}
 
-Kết quả của hoạt động A01 (ERD, đặc tả API, mockup UI) được chuyển đổi thành schema PostgreSQL, hợp đồng REST API và các màn hình Angular thực tế. Nhóm tuân thủ kiến trúc 3 tầng (Controller--Service--Repository), đảm bảo tính toàn vẹn transaction (rollback toàn bộ nếu trùng MSSV hoặc email). API giao tiếp qua định dạng JSON UTF-8 với nhóm mã lỗi chuẩn hóa: 400 (Validation), 401 (Unauthenticated), 403 (Forbidden), 404 (Not Found) và 409 (Conflict). 
+Từ kết quả A01 (ERD, đặc tả API, mockup UI), nhóm làm ra schema PostgreSQL, hợp đồng REST API và các màn hình Angular. Backend I1 tổ chức theo controller và repository; tầng service được tách riêng ở đợt tái cấu trúc ngày 12/11 (Mục 3.3). Đăng ký tài khoản chạy trong một transaction: trùng MSSV hoặc email thì rollback toàn bộ. API dùng JSON UTF-8 và thống nhất các mã lỗi: 400 (Validation), 401 (Unauthenticated), 403 (Forbidden), 404 (Not Found) và 409 (Conflict). 
 
-Cơ chế xác thực sử dụng Session Cookie HttpOnly kết hợp CSRF token bảo vệ các request ghi (POST/PUT/DELETE). Trên cơ sở đó, nhóm chi tiết hóa backlog I1 thành Lower-level plan nhằm kiểm soát công việc mà không làm thay đổi tổng ngân sách giờ công đã duyệt tại A03, A05.1 và A05.2.
+Xác thực dùng session cookie HttpOnly, các request ghi (POST/PUT/DELETE) phải kèm CSRF token.
+
+Backlog I1 được chia nhỏ như Bảng~\ref{tab:i1-lower}, tổng giờ đã duyệt giữ nguyên như ở A03, A05.1 và A05.2.
 
 \begin{table}[H]
 \centering\small
@@ -32,13 +34,13 @@ A06 & QA; BE, FE sửa lỗi & Chạy test API/UI, phân loại kết quả, x�
 \end{tabularx}
 \end{table}
 
-Các quy tắc như vòng đời CSRF Token, ngắt session khi logout hoặc cơ chế Optimistic Locking được cập nhật bổ sung vào kế hoạch chi tiết trong quá trình thực hiện. Đây là các chi tiết kỹ thuật thuộc phạm vi đã duyệt, không phải phát sinh yêu cầu mới.
+Các quy tắc như vòng đời CSRF Token, ngắt session khi logout hoặc cơ chế Optimistic Locking được bổ sung vào kế hoạch chi tiết trong lúc làm. Đây là chi tiết kỹ thuật nằm trong phạm vi đã duyệt, không phải yêu cầu mới.
 
 \subsubsection{Triển khai}
 
 \subsubsubsection{Môi trường}
 
-Môi trường local chạy qua Docker Compose gồm Angular v21.0.0, Spring Boot v3.5.7 (Java 21) và PostgreSQL v17 (schema riêng của hệ thống). Ngân sách kế hoạch A03 (8,0h) phân bổ cho PM (2,0h), BE (3,0h), FE (1,0h) và QA (2,0h). Smoke test ngày 03/11 xác nhận hạ tầng kết nối ổn định với schema 15 bảng. Các sự cố socket Docker Desktop, Java socket trên Windows và múi giờ JDBC đã được xử lý ở local.
+Môi trường local chạy qua Docker Compose gồm Angular v21.0.0, Spring Boot v3.5.7 (Java 21) và PostgreSQL v17 (schema riêng của hệ thống). Ngân sách kế hoạch A03 (8,0h) phân bổ cho PM (2,0h), BE (3,0h), FE (1,0h) và QA (2,0h). Smoke test ngày 03/11 cho thấy các thành phần kết nối được với nhau, schema có 15 bảng. Các sự cố socket Docker Desktop, Java socket trên Windows và múi giờ JDBC đã được xử lý ở local.
 
 \begin{table}[H]
 \centering\small
@@ -54,17 +56,17 @@ Triển khai cloud & Đã có cấu trúc thư mục và hướng dẫn vận h�
 \end{tabularx}
 \end{table}
 
-Dữ liệu thử nghiệm I1 (A04.1) khởi tạo danh mục khoa/viện, tài khoản mẫu cho 3 vai trò (Student, Organizer, Admin) và các sự kiện mẫu. Script kiểm thử tích hợp sử dụng môi trường Compose độc lập với CSDL tmpfs, cho phép thực thi lặp lại các kịch bản tạo, khóa, sửa và rollback mà không ảnh hưởng đến dữ liệu phát triển local.
+Dữ liệu thử nghiệm I1 (A04.1) khởi tạo danh mục khoa/viện, tài khoản mẫu cho 3 vai trò (Sinh viên, Người tổ chức, Quản trị viên) và các sự kiện mẫu. Script kiểm thử tích hợp sử dụng môi trường Compose độc lập với CSDL tmpfs, nên có thể chạy lại nhiều lần các kịch bản tạo, khóa, sửa và rollback mà không đụng tới dữ liệu phát triển local.
 
 \subsubsubsection{Tài khoản và phân quyền}
 
-Phân hệ tài khoản (A05.1) hỗ trợ sinh viên tự đăng ký với thông tin cá nhân, MSSV, email, khoa và khóa học. Backend mặc định gán vai trò \textit{Sinh viên}; mọi giá trị vai trò do client tự gửi lên đều bị từ chối. MSSV và email bắt buộc duy nhất (ràng buộc Unique), nếu trùng sẽ trả mã lỗi 409. Khi đăng nhập thành công, hệ thống tạo session và trả cookie HttpOnly. Các thao tác ghi bắt buộc có CSRF token hợp lệ; việc ẩn nút trên UI chỉ mang tính hỗ trợ trải nghiệm. Tự kiểm thử của BE xác nhận hệ thống xử lý đúng các trường hợp đăng ký hợp lệ, trùng dữ liệu, tài khoản bị khóa và giữ phiên sau reload.
+Phân hệ tài khoản (A05.1) hỗ trợ sinh viên tự đăng ký với thông tin cá nhân, MSSV, email, khoa và khóa học. Backend mặc định gán vai trò \textit{Sinh viên}; mọi giá trị vai trò do client tự gửi lên đều bị từ chối. MSSV và email bắt buộc duy nhất (ràng buộc Unique), nếu trùng sẽ trả mã lỗi 409. Khi đăng nhập thành công, hệ thống tạo session và trả cookie HttpOnly. Các thao tác ghi bắt buộc có CSRF token hợp lệ; ẩn nút trên UI chỉ để tiện cho người dùng. Tự kiểm thử của BE cho thấy hệ thống xử lý đúng các trường hợp đăng ký hợp lệ, trùng dữ liệu, tài khoản bị khóa và giữ phiên sau reload.
 
-Chức năng Quản trị và RBAC (A05.1) cho phép Admin tìm kiếm tài khoản, lọc theo vai trò/trạng thái, khởi tạo Organizer (cấp mật khẩu tạm buộc đổi lần đầu) và khóa/mở khóa tài khoản. Backend kiểm tra quyền trực tiếp tại tầng API. Quy tắc bảo vệ hệ thống: từ chối Admin tự khóa chính mình, luôn duy trì tối thiểu một Admin \textit{Hoạt động} và kiểm tra số phiên bản để chống ghi đè đồng thời. Dự án đã chốt mô hình một vai trò cố định cho mỗi tài khoản.
+Chức năng Quản trị và RBAC (A05.1) cho phép Quản trị viên tìm kiếm tài khoản, lọc theo vai trò/trạng thái, tạo tài khoản Người tổ chức (cấp mật khẩu tạm, bắt buộc đổi ở lần đăng nhập đầu) và khóa/mở khóa tài khoản. Backend kiểm tra quyền ngay tại tầng API. Ngoài ra còn các quy tắc: Quản trị viên không được tự khóa chính mình, luôn còn ít nhất một Quản trị viên \textit{Hoạt động} và kiểm tra số phiên bản để chống ghi đè đồng thời. Dự án đã chốt mô hình một vai trò cố định cho mỗi tài khoản.
 
 \subsubsubsection{Quản lý và tra cứu sự kiện}
 
-Phân hệ quản lý sự kiện (A05.2) hỗ trợ Organizer tạo sự kiện ở dạng nháp (\textit{Nháp}), chỉnh sửa và công bố (\textit{Đã công bố}). Thông tin chủ sở hữu (ownership) trích xuất trực tiếp từ session. Ràng buộc thời gian được kiểm tra chặt chẽ: mở đăng ký $\le$ đóng đăng ký $\le$ bắt đầu $\le$ kết thúc; sức chứa phải là số nguyên dương. Mỗi cập nhật đều kiểm tra số phiên bản (Optimistic Locking) để tránh xung đột dữ liệu (trả lỗi 409 nếu trùng). Thao tác truy cập sự kiện ngoài quyền sở hữu bị chặn bằng lỗi 404.
+Phân hệ quản lý sự kiện (A05.2) cho phép Người tổ chức tạo sự kiện ở dạng nháp (\textit{Nháp}), chỉnh sửa và công bố (\textit{Đã công bố}). Chủ sở hữu (ownership) lấy trực tiếp từ session. Ràng buộc thời gian: mở đăng ký $<$ đóng đăng ký $\le$ bắt đầu $<$ kết thúc; sức chứa phải là số nguyên dương. Mỗi cập nhật đều kiểm tra số phiên bản (Optimistic Locking) để tránh xung đột dữ liệu (trả lỗi 409 nếu yêu cầu gửi kèm số phiên bản đã cũ). Thao tác truy cập sự kiện ngoài quyền sở hữu bị chặn bằng lỗi 404.
 
 API tra cứu sự kiện (Danh sách/Chi tiết) chỉ hiển thị sự kiện đã công bố (\textit{Đã công bố}) cho người dùng đã xác thực, hỗ trợ phân trang và tìm kiếm theo tiêu đề (có chống SQL Injection). Màn hình Angular kết nối trực tiếp với API thật qua lớp gọi API; chế độ fixture dữ liệu giả chỉ dùng trong tự kiểm thử giao diện.
 
@@ -75,7 +77,7 @@ API tra cứu sự kiện (Danh sách/Chi tiết) chỉ hiển thị sự kiện
 \toprule
 \textbf{Nhóm chức năng} & \textbf{Kết quả triển khai} & \textbf{Điều kiện chấp nhận}\\\midrule
 Tài khoản và session & Có API và UI; hoàn thành tự kiểm thử. & Ghép kết quả QA với commit bàn giao; hoàn tất review độc lập.\\
-Quản trị và RBAC & Phân quyền 3 vai trò, cấp Organizer, bảo vệ Admin. & Chấp thuận phạm vi vai trò cố định; đóng các sai lệch liên quan.\\
+Quản trị và RBAC & Phân quyền 3 vai trò, cấp tài khoản Người tổ chức, bảo vệ tài khoản Quản trị viên. & Chấp thuận phạm vi vai trò cố định; đóng các sai lệch liên quan.\\
 Quản lý sự kiện & Tạo, sửa, công bố, kiểm tra ownership và version. & Xác nhận kết quả regression và demo luồng tích hợp.\\
 Tra cứu sự kiện & API và giao diện Angular tìm kiếm/chi tiết. & Đồng bộ hướng dẫn chạy; xác nhận sử dụng API thật khi demo.\\
 Chức năng I2/I3 & Đã có schema/placeholder; chưa phát triển nghiệp vụ. & Tiếp tục backlog các Increment sau; không tính vào kết quả I1.\\
@@ -85,23 +87,23 @@ Chức năng I2/I3 & Đã có schema/placeholder; chưa phát triển nghiệp v
 
 \subsubsection{Kiểm thử}
 
-Công tác kiểm thử (A06) được tổ chức thành 2 lớp độc lập:
+Kiểm thử (A06) gồm 2 lớp độc lập:
 \begin{enumerate}
     \item \textbf{Tự kiểm thử (BE):} Unit test backend vượt qua 17 ca test (6 ca quy tắc sự kiện, 5 ca tạo và sửa sự kiện, 6 ca tra cứu sự kiện).
-    \item \textbf{Independent QA:} Sử dụng Playwright/TypeScript kiểm thử tự động API và UI E2E theo mô hình Page Object Model.
+    \item \textbf{QA độc lập:} Dùng Playwright/TypeScript kiểm thử tự động API và UI E2E theo mô hình Page Object Model.
 \end{enumerate}
 
-Kịch bản kiểm thử bao phủ toàn bộ luồng chính và các trường hợp ngoại lệ (dữ liệu trùng, truy cập trái quyền, vi phạm ownership, xung đột version).
+Ngoài luồng chính, kịch bản kiểm thử có các trường hợp: trùng email/MSSV, chèn vai trò vào payload, truy cập trái quyền, thiếu CSRF token, sai chủ sở hữu, mốc thời gian sai và xung đột version.
 
 \paragraph{Thiết kế test cases.}
-Các test case được chuyển đổi từ Acceptance Criteria (A02.1). Dưới đây là danh mục kịch bản kiểm thử chuẩn hóa:
+Các test case được viết từ Acceptance Criteria (A02.1).
 
 \begin{table}[H]
 \centering\small
 \caption{Test cases tài khoản}\label{tab:i1-auth-cases}
 \begin{tabularx}{\linewidth}{@{}p{.22\linewidth}XX@{}}
 \toprule
-\textbf{Mã truy vết} & \textbf{Thao tác kiểm tra} & \textbf{Expected result}\\\midrule
+\textbf{Mã truy vết} & \textbf{Thao tác kiểm tra} & \textbf{Kết quả mong đợi}\\\midrule
 UC01-TC01 / TC-AUTH-API-01 & Đăng ký với email, MSSV chưa tồn tại, thông tin hợp lệ. & HTTP 201; vai trò STUDENT; lưu hồ sơ; không lộ thông tin bí mật.\\
 UC01-TC02 / TC-AUTH-API-02, 03 & Đăng ký với email hoặc MSSV đã tồn tại. & HTTP 409; chỉ rõ trường trùng; không tạo dữ liệu dở dang.\\
 TC-AUTH-API-04 & Chèn role=ADMIN vào payload tự đăng ký. & Backend giữ nguyên vai trò STUDENT; không tăng quyền từ payload.\\
@@ -114,10 +116,10 @@ AUTH-05, 06, 09 & Đăng nhập đúng/sai, tài khoản bị khóa, reload, log
 \caption{Test cases sự kiện}\label{tab:i1-event-cases}
 \begin{tabularx}{\linewidth}{@{}p{.17\linewidth}XX@{}}
 \toprule
-\textbf{Ca kiểm tra} & \textbf{Pre-condition / thao tác} & \textbf{Expected result}\\\midrule
-UC12-TC01 & Organizer tạo sự kiện đủ trường, sức chứa 150. & Lưu trạng thái DRAFT; gắn ownership từ session; không hiện công khai.\\
+\textbf{Ca kiểm tra} & \textbf{Điều kiện trước / thao tác} & \textbf{Kết quả mong đợi}\\\midrule
+UC12-TC01 & Người tổ chức tạo sự kiện đủ trường, sức chứa 150. & Lưu trạng thái DRAFT; gắn ownership từ session; không hiện công khai.\\
 UC14-TC01 & Đặt đóng đăng ký 09:00, bắt đầu 08:00 cùng ngày. & Từ chối mốc thời gian không hợp lệ; không cho phép công bố.\\
-Ownership & Organizer B thao tác trên sự kiện của Organizer A. & HTTP 404; giữ nguyên sự kiện; không tiết lộ tài nguyên ngoài quyền.\\
+Ownership & Người tổ chức B thao tác trên sự kiện của Người tổ chức A. & HTTP 404; giữ nguyên sự kiện; không tiết lộ tài nguyên ngoài quyền.\\
 Version conflict & Hai phiên chỉnh sửa cùng gửi lưu trên 1 version. & Một cập nhật thành công; yêu cầu dùng version cũ nhận lỗi 409.\\
 Tra cứu & Tìm kiếm sự kiện PUBLISHED và DRAFT. & Chỉ trả về PUBLISHED; sự kiện DRAFT hoặc ID không tồn tại nhận 404.\\
 \bottomrule\end{tabularx}
@@ -128,17 +130,16 @@ Tra cứu & Tìm kiếm sự kiện PUBLISHED và DRAFT. & Chỉ trả về PUBL
 \caption{Test cases phân quyền}\label{tab:i1-rbac-cases}
 \begin{tabularx}{\linewidth}{@{}p{.20\linewidth}XX@{}}
 \toprule
-\textbf{Nhóm} & \textbf{Thao tác kiểm tra} & \textbf{Expected result}\\\midrule
+\textbf{Nhóm} & \textbf{Thao tác kiểm tra} & \textbf{Kết quả mong đợi}\\\midrule
 RBAC-TC01 / AUTH-08 & Phiên đăng nhập của sinh viên gọi API quản trị tài khoản. & HTTP 403; chặn thao tác; không thay đổi dữ liệu.\\
 CSRF / AUTH-07 & Bỏ CSRF token trên request ghi (POST/PUT/DELETE). & Request bị từ chối; dữ liệu không bị ghi nhận.\\
-ADM-02, 03 & Admin cấp Organizer; đăng nhập tài khoản mới. & Yêu cầu đổi mật khẩu tạm ở lần đầu; sau đó mới cấp quyền nghiệp vụ.\\
-ADM-06, 07 & Admin tự khóa; hai Admin khóa đồng thời. & Chặn tự khóa; luôn duy trì tối thiểu một Admin ACTIVE.\\
+ADM-02, 03 & Quản trị viên cấp tài khoản Người tổ chức; đăng nhập tài khoản mới. & Yêu cầu đổi mật khẩu tạm ở lần đầu; sau đó mới cấp quyền nghiệp vụ.\\
+ADM-06, 07 & Quản trị viên tự khóa; hai Quản trị viên khóa đồng thời. & Chặn tự khóa; luôn còn ít nhất một Quản trị viên ACTIVE.\\
 ADM-05 & Gọi API đổi vai trò tài khoản. & HTTP 403; giữ nguyên vai trò cố định theo thiết kế mới.\\
 \bottomrule\end{tabularx}
 \end{table}
 
 \paragraph{Đặc tả test cases.}
-Các bảng sau mô tả chi tiết năm test case tiêu biểu của I1.
 
 \begin{table}[H]
 \centering
@@ -188,12 +189,12 @@ Các bảng sau mô tả chi tiết năm test case tiêu biểu của I1.
 \begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Mã test case} & \textbf{UC12-TC01} \\\midrule
-\textbf{Mục tiêu} & Kiểm tra Organizer tạo sự kiện ở trạng thái DRAFT. \\ \addlinespace[3pt]
+\textbf{Mục tiêu} & Kiểm tra Người tổ chức tạo sự kiện ở trạng thái DRAFT. \\ \addlinespace[3pt]
 \textbf{Loại kiểm thử} & UI / Functional; tự động hóa bằng Playwright. \\ \addlinespace[3pt]
-\textbf{Điều kiện tiên quyết} & Organizer đã đăng nhập; đã đổi mật khẩu tạm nếu được yêu cầu. Có tài khoản Student để kiểm tra khả năng tra cứu. \\ \addlinespace[3pt]
+\textbf{Điều kiện tiên quyết} & Người tổ chức đã đăng nhập; đã đổi mật khẩu tạm nếu được yêu cầu. Có tài khoản Sinh viên để kiểm tra tra cứu. \\ \addlinespace[3pt]
 \textbf{Dữ liệu} & Tên: Hội thảo Demo QA; địa điểm: Hội trường A; sức chứa: 150. Các mốc thời gian hợp lệ: mở đăng ký < đóng đăng ký $\leq$ bắt đầu < kết thúc. \\ \addlinespace[3pt]
-\textbf{Bước thực hiện} & 1. Mở chức năng Tạo sự kiện.\newline 2. Nhập đầy đủ thông tin hợp lệ.\newline 3. Lưu nháp.\newline 4. Kiểm tra sự kiện trong danh sách quản lý.\newline 5. Dùng tài khoản Student tra cứu sự kiện. \\ \addlinespace[3pt]
-\textbf{Kết quả mong đợi} & Sự kiện được lưu ở trạng thái DRAFT, thuộc Organizer đang đăng nhập. Student không thấy sự kiện trên danh sách công khai; truy cập chi tiết sự kiện chưa công bố nhận HTTP 404. \\ \addlinespace[3pt]
+\textbf{Bước thực hiện} & 1. Mở chức năng Tạo sự kiện.\newline 2. Nhập đầy đủ thông tin hợp lệ.\newline 3. Lưu nháp.\newline 4. Kiểm tra sự kiện trong danh sách quản lý.\newline 5. Dùng tài khoản Sinh viên tra cứu sự kiện. \\ \addlinespace[3pt]
+\textbf{Kết quả mong đợi} & Sự kiện được lưu ở trạng thái DRAFT, thuộc Người tổ chức đang đăng nhập. Sinh viên không thấy sự kiện trên danh sách công khai; truy cập chi tiết sự kiện chưa công bố nhận HTTP 404. \\ \addlinespace[3pt]
 \textbf{Kết quả thực tế} & Đạt -- regression 07/11/2026 trên build \texttt{aa2494d}.\\ \addlinespace[3pt]
 \bottomrule
 \end{tabularx}
@@ -210,9 +211,9 @@ Các bảng sau mô tả chi tiết năm test case tiêu biểu của I1.
 \textbf{Mã test case} & \textbf{UC14-TC01} \\\midrule
 \textbf{Mục tiêu} & Kiểm tra hệ thống từ chối lịch sự kiện có thời điểm đóng đăng ký muộn hơn thời điểm bắt đầu. \\ \addlinespace[3pt]
 \textbf{Loại kiểm thử} & API / Validation; tự động hóa bằng Playwright. \\ \addlinespace[3pt]
-\textbf{Điều kiện tiên quyết} & Organizer có phiên đăng nhập hợp lệ và sở hữu một sự kiện DRAFT với lịch ban đầu hợp lệ. \\ \addlinespace[3pt]
+\textbf{Điều kiện tiên quyết} & Người tổ chức có phiên đăng nhập hợp lệ và sở hữu một sự kiện DRAFT với lịch ban đầu hợp lệ. \\ \addlinespace[3pt]
 \textbf{Dữ liệu} & Đóng đăng ký: 20/11/2026 09:00; bắt đầu: 20/11/2026 08:00. Các trường khác giữ hợp lệ. \\ \addlinespace[3pt]
-\textbf{Bước thực hiện} & 1. Mở sự kiện nháp của Organizer.\newline 2. Gửi cập nhật với các mốc thời gian trên.\newline 3. Kiểm tra phản hồi và dữ liệu đã lưu.\newline 4. Kiểm tra trạng thái công bố của sự kiện. \\ \addlinespace[3pt]
+\textbf{Bước thực hiện} & 1. Mở sự kiện nháp của Người tổ chức.\newline 2. Gửi cập nhật với các mốc thời gian trên.\newline 3. Kiểm tra phản hồi và dữ liệu đã lưu.\newline 4. Kiểm tra trạng thái công bố của sự kiện. \\ \addlinespace[3pt]
 \textbf{Kết quả mong đợi} & Hệ thống từ chối dữ liệu thời gian không hợp lệ ngay khi cập nhật; không lưu lịch sai. Sự kiện giữ trạng thái DRAFT, không được công bố với lịch không hợp lệ. \\ \addlinespace[3pt]
 \textbf{Kết quả thực tế} & Đạt -- regression 07/11/2026 trên build \texttt{aa2494d}.\\ \addlinespace[3pt]
 \bottomrule
@@ -228,12 +229,12 @@ Các bảng sau mô tả chi tiết năm test case tiêu biểu của I1.
 \begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Mã test case} & \textbf{RBAC-TC01} \\\midrule
-\textbf{Mục tiêu} & Kiểm tra Student không thể thực hiện chức năng quản trị tài khoản. \\ \addlinespace[3pt]
+\textbf{Mục tiêu} & Kiểm tra Sinh viên không dùng được chức năng quản trị tài khoản. \\ \addlinespace[3pt]
 \textbf{Loại kiểm thử} & API / Security; tự động hóa bằng Playwright. \\ \addlinespace[3pt]
-\textbf{Điều kiện tiên quyết} & Student có cookie session hợp lệ; request ghi có CSRF token hợp lệ để phân biệt lỗi phân quyền với lỗi CSRF. \\ \addlinespace[3pt]
-\textbf{Dữ liệu} & Payload tạo Organizer hợp lệ theo API, sử dụng email chưa tồn tại và đầy đủ các trường bắt buộc. \\ \addlinespace[3pt]
-\textbf{Bước thực hiện} & 1. Đăng nhập bằng tài khoản Student.\newline 2. Giữ cookie session và lấy CSRF token.\newline 3. Gửi yêu cầu tạo tài khoản tới API quản trị trong cùng phiên.\newline 4. Kiểm tra phản hồi và xác nhận không có tài khoản mới được tạo. \\ \addlinespace[3pt]
-\textbf{Kết quả mong đợi} & HTTP 403 Forbidden; yêu cầu bị chặn tại backend; không tạo Organizer và không thay đổi vai trò của Student. \\ \addlinespace[3pt]
+\textbf{Điều kiện tiên quyết} & Sinh viên có cookie session hợp lệ; request ghi có CSRF token hợp lệ để phân biệt lỗi phân quyền với lỗi CSRF. \\ \addlinespace[3pt]
+\textbf{Dữ liệu} & Payload tạo tài khoản Người tổ chức hợp lệ theo API, dùng email chưa tồn tại và đầy đủ các trường bắt buộc. \\ \addlinespace[3pt]
+\textbf{Bước thực hiện} & 1. Đăng nhập bằng tài khoản Sinh viên.\newline 2. Giữ cookie session và lấy CSRF token.\newline 3. Gửi yêu cầu tạo tài khoản tới API quản trị trong cùng phiên.\newline 4. Kiểm tra phản hồi và xác nhận không có tài khoản mới được tạo. \\ \addlinespace[3pt]
+\textbf{Kết quả mong đợi} & HTTP 403 Forbidden; yêu cầu bị chặn tại backend; không tạo tài khoản Người tổ chức và không thay đổi vai trò của Sinh viên. \\ \addlinespace[3pt]
 \textbf{Kết quả thực tế} & Đạt -- regression 07/11/2026 trên build \texttt{aa2494d}.\\ \addlinespace[3pt]
 \bottomrule
 \end{tabularx}
@@ -241,7 +242,7 @@ Các bảng sau mô tả chi tiết năm test case tiêu biểu của I1.
 \end{table}
 
 \paragraph{Kết quả regression.}
-Đợt kiểm thử Regression Phase 1 (07/11/2026) trên bản build \texttt{aa2494d} đạt 208 passed và 1 skipped trên tổng số 209 kịch bản (136 API test, 71 UI E2E test, 2 bước setup). Ca test sức chứa Unlimited (TC-CAP-API-03) được gắn nhãn lỗi dự kiến (expected failure) và ca lọc thời gian (TC-BRW-API-08) gắn nhãn tạm bỏ qua (bỏ qua).
+Đợt kiểm thử Regression Phase 1 (07/11/2026) trên bản build \texttt{aa2494d} đạt 208 passed và 1 skipped trên tổng số 209 kịch bản (136 API test, 71 UI E2E test, 2 bước setup). Ca test sức chứa Unlimited (TC-CAP-API-03) được gắn nhãn lỗi dự kiến (expected failure), còn ca lọc thời gian (TC-BRW-API-08) được tạm bỏ qua (skipped).
 
 \begin{table}[H]
 \centering\small
@@ -259,7 +260,7 @@ Hồ sơ QA hiện có & Có test cases, acceptance criteria, log tổng hợp. 
 
 \subsubsection{Vấn đề phát sinh và xử lý}
 
-Nhóm thiết lập danh mục theo dõi các sai lệch kỹ thuật (I1-01--I1-06) trước mốc CP1. Trong đó, lỗi I1-04 (liên quan mã lỗi BUG-P2-05: API trả 401 khi gõ sai đường dẫn khiến UI tự đăng xuất) được ưu tiên khắc phục ngay.
+Trước mốc CP1, nhóm lập danh sách các sai lệch kỹ thuật (I1-01--I1-06). Lỗi I1-04 (liên quan mã lỗi BUG-P2-05: API trả 401 khi gõ sai đường dẫn khiến UI tự đăng xuất) được sửa trước.
 
 \begin{table}[H]
 \centering\small
@@ -308,7 +309,7 @@ A06 & 05--09/11 & 07/11 & $-$2 & 10,0 & 10,0 & 0\\
 \begin{tabularx}{\linewidth}{@{}p{.25\linewidth}p{.12\linewidth}X@{}}
 \toprule
 \textbf{Điều kiện (Mục 2.5)} & \textbf{Kết quả} & \textbf{Bằng chứng}\\\midrule
-Luồng I1 chạy được end-to-end & Đạt & Demo Admin $\to$ Organizer $\to$ sinh viên trên build \texttt{aa2494d}.\\
+Luồng I1 chạy được end-to-end & Đạt & Demo Quản trị viên $\to$ Người tổ chức $\to$ Sinh viên trên build \texttt{aa2494d}.\\
 Test case I1 đạt, không lỗi chặn luồng chính & Đạt & 208/209; hai ngoại lệ thuộc CR-03 và hạng mục hoãn.\\
 Test log, build & Một phần & Có số liệu tổng hợp; report gốc chưa lưu cùng commit.\\
 Demo, phản hồi khách hàng & Đạt & Demo ngày 09/11: khách hàng nhận xét tiến độ chậm và thông báo CR-05 (Client Interaction Log, Tuần 3), không yêu cầu thay đổi phạm vi. Không lập biên bản ký.\\
@@ -316,4 +317,4 @@ Demo, phản hồi khách hàng & Đạt & Demo ngày 09/11: khách hàng nhận
 \end{tabularx}
 \end{table}
 
-CP1 được tổ chức \textbf{đúng hạn ngày 09/11} bằng buổi demo với khách hàng. I1 được hợp nhất vào nhánh chính ngày 12/11 (PR \#2) sau khi review. Hai phản hồi của khách hàng (tiến độ chậm, rút ngắn thời hạn) trực tiếp dẫn tới quyết định fast-tracking ở I2 và I3 (Mục \ref{sec:t3-change}).
+CP1 được tổ chức \textbf{đúng hạn ngày 09/11} bằng buổi demo với khách hàng. I1 được hợp nhất vào nhánh chính ngày 12/11 (PR \#2) sau khi review. Hai phản hồi của khách hàng (tiến độ chậm, rút ngắn thời hạn) dẫn tới quyết định fast-tracking ở I2 và I3 (Mục \ref{sec:t3-change}).

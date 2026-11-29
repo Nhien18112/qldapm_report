@@ -60,7 +60,7 @@ Baseline V1.0 dự trù 728.000 VNĐ cho AWS Lightsail trong hai kỳ thanh toá
 \textbf{Phương án} & \textbf{Chi phí} & \textbf{Ưu điểm} & \textbf{Nhược điểm}\\\midrule
 AWS Lightsail (V1.0) & 728.000 VNĐ & Máy chủ chạy liên tục, không bị ngủ; toàn quyền cấu hình. & Tốn tiền thật; nhóm phải tự cài đặt, cập nhật, cấu hình HTTPS và sao lưu.\\
 Vercel + Render + Neon (gói miễn phí) & 0 VNĐ & Có sẵn HTTPS, tự build khi đẩy mã, database được quản lý; ít việc vận hành. & Backend ngủ khi không có truy cập (yêu cầu đầu $\approx$ 50 giây); giới hạn tài nguyên của gói miễn phí.\\
-Chỉ chạy local & 0 VNĐ & Không phụ thuộc dịch vụ ngoài. & Không có HTTPS công khai nên không quét QR bằng điện thoại được; khách hàng không tự truy cập được.\\
+Chỉ chạy local & 0 VNĐ & Không phụ thuộc dịch vụ ngoài. & Không có sẵn HTTPS; muốn quét QR bằng điện thoại phải mở tunnel (ngrok), đường dẫn chỉ tồn tại khi máy đang chạy và đổi sau mỗi lần khởi động; khách hàng không tự truy cập ổn định được.\\
 \bottomrule
 \end{tabularx}
 \end{table}

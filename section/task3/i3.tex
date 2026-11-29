@@ -74,7 +74,7 @@ Regression I1, I2 & Đạt.\\
     \item \textbf{Hai lỗi phát hiện ở đợt rà soát 25/11:} màn hình QR hiển thị ``có mặt'' cũ khi sinh viên đã hủy đăng ký; sự kiện đã công bố bị che khi Người tổ chức có trên 100 bản nháp. Cả hai đã được sửa và kiểm thử lại.
     \item \textbf{Thiếu BA} (AR9): phần giao diện vốn giao cho BA ở Task 1.7 chuyển sang FE; để cân bằng, QA nhận thêm trang quét QR của sinh viên vốn thuộc FE; thiết kế test I3 do QA đảm nhận.
     \item \textbf{Test email không ổn định:} một test I2 phụ thuộc thời gian chạy nên lúc đạt lúc không; nhóm sửa cách kiểm tra trong test, không đổi logic hệ thống.
-    \item \textbf{Camera cần HTTPS:} chỉ thử được trên điện thoại thật sau khi triển khai cloud; việc này không thực hiện do CR-05 (thu gọn nghiệm thu); rủi ro AR5 vì vậy chưa được kiểm chứng.
+    \item \textbf{Camera cần HTTPS:} trình duyệt trên điện thoại chỉ cho bật camera khi trang chạy qua HTTPS hoặc localhost. QA đã thử quét bằng điện thoại thật trên bản local (mở đường dẫn HTTPS qua ngrok) và trên bản cloud sau khi triển khai; đọc mã, xem trước và xác nhận đều đạt, nên rủi ro AR5 không xảy ra.
 \end{itemize}
 
 \subsubsection{Tiến độ và checkpoint}

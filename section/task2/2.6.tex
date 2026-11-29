@@ -2,12 +2,12 @@
 \newgeometry{margin=2cm,includefoot}
 \subsection{Carry out bottom-up effort estimates}
 \subsubsection{Phạm vi, giả định và phương pháp}
-Nhóm ước lượng phần việc còn lại từ hoàn thiện kế hoạch đến bàn giao trong 5 tuần. G01/Task 1 được kế thừa; G02 chỉ tính phần rà soát còn lại. Các số liệu là giờ công kế hoạch, được đối chiếu với số liệu thực tế trong giai đoạn thực hiện.
+Nhóm ước lượng phần việc còn lại từ hoàn thiện kế hoạch đến bàn giao trong 6 tuần (26/10--06/12). G01/Task 1 được kế thừa; G02 chỉ tính phần rà soát còn lại. Các số liệu là giờ công kế hoạch, được đối chiếu với số liệu thực tế trong giai đoạn thực hiện.
 \begin{itemize}[leftmargin=*,nosep]
 \item Nhóm có 5 thành viên với vai trò chính PM, BA, BE, FE, QA. PM hỗ trợ Backend 28h; BA hỗ trợ UI/Frontend 15h. Mỗi phần việc được tính một lần vào tải của người thực hiện.
 \item Phạm vi gồm MVP với ba increment; sử dụng Angular, Spring Boot, PostgreSQL, Lightsail và dữ liệu giả lập; không tích hợp MyBK.
 \item Giả định PM có nền tảng Spring Boot và BA có thể lập trình UI/Angular. Giờ lập trình gồm unit test/review; kiểm thử gồm một vòng sửa lỗi và kiểm thử lại. Thời gian học thêm đáng kể hoặc làm lại cần được ước lượng bổ sung.
-\item G05/G06 bao quát 5 chu kỳ cập nhật tuần; G07 tính một change/event của giảng viên. G08 là công việc có điều kiện, chỉ cập nhật baseline.
+\item G05/G06 bao quát 5 chu kỳ cập nhật tuần (T1--T5); T6 là tuần nghiệm thu và bàn giao, theo dõi qua CP4--CP6; G07 tính một change/event của giảng viên. G08 là công việc có điều kiện, chỉ cập nhật baseline.
 \end{itemize}
 
 Nhóm sử dụng \textbf{bottom-up kết hợp nhận định kỹ thuật}: tách hoạt động thành phần việc có đầu ra và người thực hiện, ước lượng từng phần rồi cộng lên. Các phần việc kỹ thuật thường từ 0,5 đến 8h/người; G05/G06 cộng nhiều lần thực hiện. Người thực hiện rà soát giả định trước khi chốt baseline.

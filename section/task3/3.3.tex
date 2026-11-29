@@ -142,10 +142,10 @@ Biểu đồ cho thấy rõ hai giai đoạn: đến CP1, các hoạt động tr
 
 \begin{enumerate}
     \item \textbf{Giai đoạn đầu trễ và tốn công hơn.} A03 trễ 4 ngày kéo A05.2 trễ 3 ngày. A05.2 vượt 13 giờ (+72\%), là sai lệch lớn nhất, vì ước lượng chỉ tính một lượt giao diện, không tính phần thiết kế lại theo nhận diện HCMUT.
-    \item \textbf{I2 hoàn thành sớm và ít công hơn.} A07.1--A07.3 dùng 29,5 giờ so với 42 giờ kế hoạch ($-$30\%). Nguyên nhân chính là quyết định fast-tracking sau CR-05 (Mục \ref{sec:t3-change}); ngoài ra kiến trúc phân tầng vừa tái cấu trúc giúp thêm tính năng nhanh; ba hoạt động được làm chung vì cùng một transaction. Nhóm có dùng công cụ AI hỗ trợ lập trình, được khai báo ở Mục \ref{sec:ai-declaration}. Tuy nhiên phần tiết kiệm này gần như bị bù lại bởi 12 giờ tái cấu trúc ngoài kế hoạch.
+    \item \textbf{I2 hoàn thành sớm và ít công hơn.} A07.1--A07.3 dùng 29,5 giờ so với 42 giờ kế hoạch ($-$30\%). Nguyên nhân chính là việc gộp A07.1--A07.3 thành một đợt theo PA3 (Mục \ref{sec:t3-change}) vì cả ba dùng chung một transaction; ngoài ra kiến trúc phân tầng vừa tái cấu trúc giúp thêm tính năng nhanh. Nhóm có dùng công cụ AI hỗ trợ lập trình, được khai báo ở Mục \ref{sec:ai-declaration}. Tuy nhiên phần tiết kiệm này gần như bị bù lại bởi 12 giờ tái cấu trúc ngoài kế hoạch.
     \item \textbf{I3 sát ước lượng.} A09--A10 dùng 44 giờ so với 40 giờ (+10\%), phần vượt đến từ audit bảo mật QR.
     \item \textbf{Tích hợp dồn về cuối.} Mỗi increment được merge vào nhánh kế tiếp thay vì nhánh chính, nên đến 25/11 mới tích hợp toàn bộ, phát sinh 10 giờ rà soát ngoài kế hoạch.
-    \item \textbf{Tổng thể.} Đến 27/11, công sức thực tế là 306,2 giờ so với 302,2 giờ kế hoạch cho T1--T5 (+1,3\%). Công việc phát sinh (24 giờ) được bù bởi phần tiết kiệm ở I2 và các hoạt động chưa bắt đầu (A12.2, A14.1).
+    \item \textbf{Tổng thể.} Đến 27/11, công sức thực tế là 306,2 giờ so với 302,2 giờ kế hoạch cho T1--T5. Tuy nhiên so với giá trị đã hoàn thành ($EV$ = 280,6 giờ), nhóm đã dùng nhiều hơn 25,6 giờ ($CPI$ = 0,92), chủ yếu do 24 giờ công việc phát sinh; phần tiết kiệm ở I2 chỉ bù được một phần. Mức chênh nhỏ giữa thực tế và kế hoạch là do A12.2, A14.1 chưa bắt đầu, tức là chậm tiến độ ($SPI$ = 0,96), không phải tiết kiệm.
 \end{enumerate}
 
 \subsubsubsection{Chỉ số giá trị thu được (EVM) tại ngày 27/11/2026}

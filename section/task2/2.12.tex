@@ -2,7 +2,7 @@
 \subsection{Rà soát và thiết lập đường cơ sở dự án (Project Baseline)}
 \label{sec:baseline-review}
 
-Trước khi phê duyệt Project Baseline V1.0, nhóm dự án tiến hành kiểm tra độc lập tính đầy đủ, tính nhất quán và độ khả thi của toàn bộ hệ thống kế hoạch (gồm Phạm vi, WBS, Rủi ro, Nguồn lực, Lịch trình và Chi phí). Đường cơ sở V1.0 là căn cứ kỹ thuật và quản lý duy nhất để theo dõi tiến độ, kiểm soát chi phí và đánh giá các yêu cầu thay đổi trong suốt quá trình thực thi.
+Trước khi phê duyệt Project Baseline V1.0, nhóm tự rà soát lại các phần kế hoạch (Phạm vi, PBS/PFD và danh sách hoạt động, Rủi ro, Nguồn lực, Lịch trình và Chi phí) để tìm chỗ thiếu và số liệu lệch nhau giữa các mục. Sau khi được duyệt, V1.0 là mốc nhóm dùng để theo dõi tiến độ, kiểm soát chi phí và xem xét các yêu cầu thay đổi.
 
 \subsubsection{Rà soát chất lượng kế hoạch}
 
@@ -11,20 +11,20 @@ Trước khi phê duyệt Project Baseline V1.0, nhóm dự án tiến hành ki�
 \begin{longtable}{@{}p{.22\linewidth}p{.70\linewidth}@{}}
 \caption{Nội dung đánh giá chất lượng trước khi phê duyệt Project Baseline}\label{tab:review}\\
 \toprule
-\textbf{Hạng mục rà soát} & \textbf{Kết quả đánh giá \& Yêu cầu xác minh} \\
+\textbf{Hạng mục rà soát} & \textbf{Nội dung đối chiếu và kết quả} \\
 \midrule\endfirsthead
 \toprule
-\textbf{Hạng mục rà soát} & \textbf{Kết quả đánh giá \& Yêu cầu xác minh} \\
+\textbf{Hạng mục rà soát} & \textbf{Nội dung đối chiếu và kết quả} \\
 \midrule\endhead
 \midrule\multicolumn{2}{r}{\textit{Còn tiếp}}\\\endfoot
 \bottomrule\endlastfoot
-Phạm vi (Scope) & Toàn bộ công việc sau Activity Splitting đều ánh xạ $1-1$ về WBS gốc; các tác vụ ứng phó rủi ro (RA) xác định rõ tiêu chí nghiệm thu. \\
-Công sức (Effort) & Tổng khối lượng 331,6 giờ công phân bổ cân đối theo vai trò: PM (66,4h), BA (62,3h), BE (68,9h), FE (65,0h) và QA (69,0h). \\
-Nguồn lực & Bảo toàn tổng Capacity 395,0 giờ công; loại bỏ hoàn toàn tình trạng quá tải nguồn lực ($O_{i,w}=0$) sau san bằng. \\
-Lịch trình & Khớp nối chặt chẽ giữa các gói thi công; bảo toàn quỹ thời gian dự phòng (Schedule Buffer) ở cuối dự án. \\
-Sơ đồ mạng (CPM) & Sơ đồ PDM xác định độ dài Đường găng (Critical Path) là 47 phiên; tính toán chính xác thời gian dự trữ (Float). \\
-Chi phí (Cost) & Tổng ngân sách 26.592.800 VNĐ bao gồm chi phí nhân sự và chi phí hạ tầng AWS Lightsail. \\
-Điều kiện vận hành & Thống nhất thời khóa biểu cá nhân, môi trường triển khai và các cột mốc làm việc định kỳ với đại diện khách hàng. \\
+Phạm vi (Scope) & Mỗi hoạt động sau khi tách hoặc gộp đều truy vết được về hoạt động gốc ở Mục 2.4; tổng giờ sau tách/gộp vẫn là 320,5 giờ như ở Mục 2.6. Các tác vụ ứng phó rủi ro (RA) đều có tiêu chí nghiệm thu. \\
+Công sức (Effort) & Tổng 331,6 giờ công (320,5h cơ sở + 11,1h RA) ở Mục 2.10 và 2.11 bằng nhau. Chia theo vai trò: PM 66,4h, BA 62,3h, BE 68,9h, FE 65,0h, QA 69,0h. \\
+Nguồn lực & Tổng năng lực vẫn là 395,0 giờ công. Sau san bằng, không người nào bị quá tải trong tuần nào ($O_{i,w}=0$). \\
+Lịch trình & Công sức theo tuần sau san bằng (63,5; 64,0; 61,1; 60,2; 53,4; 29,4 giờ) giống nhau ở Mục 2.10 và 2.11. Bàn giao ngày 03/12/2026, vẫn giữ Schedule Buffer 04/12--06/12/2026. \\
+Sơ đồ mạng (CPM) & Sơ đồ PDM cho Đường găng (Critical Path) dài 47 phiên; thời gian dự trữ (Float) của từng hoạt động tính từ $ES$, $EF$, $LS$, $LF$ ở Mục 2.11. \\
+Chi phí (Cost) & Tổng ngân sách 26.592.800 VNĐ, gồm chi phí nhân sự cho 331,6 giờ công và chi phí hạ tầng AWS Lightsail. \\
+Điều kiện vận hành & Đã thống nhất thời khóa biểu cá nhân, môi trường triển khai và các cột mốc làm việc định kỳ với đại diện khách hàng. \\
 \end{longtable}\endgroup
 
 \subsubsection{Thành phần Project Baseline V1.0}
@@ -42,7 +42,7 @@ Chi phí (Cost) & Tổng ngân sách 26.592.800 VNĐ bao gồm chi phí nhân s�
 \midrule\multicolumn{2}{r}{\textit{Còn tiếp}}\\\endfoot
 \bottomrule\endlastfoot
 Phiên bản & Project Baseline V1.0 (Áp dụng chính thức từ ngày ký phê duyệt). \\
-Đường cơ sở phạm vi & WBS chi tiết, danh mục Deliverables và tiêu chí nghiệm thu (Mục 2.7--2.9). \\
+Đường cơ sở phạm vi & PBS, PD và danh sách hoạt động chi tiết, danh mục Deliverables và tiêu chí nghiệm thu (Mục 2.7--2.9). \\
 Đường cơ sở công sức & 331,6 giờ công (320,5h công việc cơ sở + 11,1h tác vụ rủi ro RA). \\
 Đường cơ sở lịch trình & Ngày khởi động: 26/10/2026; Bàn giao: 03/12/2026; Hạn nộp báo cáo: 06/12/2026. \\
 Đường cơ sở chi phí & 26.592.800 VNĐ (Nhân sự: 25.864.800 VNĐ; Hạ tầng AWS: 728.000 VNĐ). \\
@@ -64,12 +64,12 @@ Hồ sơ đính kèm & Báo cáo kế hoạch, bảng phân bổ, biểu đồ G
 \midrule\endhead
 \midrule\multicolumn{3}{r}{\textit{Còn tiếp}}\\\endfoot
 \bottomrule\endlastfoot
-Quản lý dự án (PM) & Rà soát tính logic toàn diện về khối lượng công việc, lịch trình và chi phí. & Biên bản rà soát kế hoạch dự án. \\
-Thành viên nhóm & Cam kết phân công công sức, tuân thủ tiến độ và đảm bảo chất lượng. & Xác nhận phê duyệt nội bộ V1.0. \\
+Quản lý dự án (PM) & Rà soát khối lượng công việc, lịch trình và chi phí. & Biên bản rà soát kế hoạch dự án. \\
+Thành viên nhóm & Xác nhận phần việc và số giờ được giao, cam kết làm đúng tiến độ và chất lượng. & Xác nhận phê duyệt nội bộ V1.0. \\
 Đại diện khách hàng & Phê duyệt Phạm vi, các cột mốc Milestones và tiêu chí nghiệm thu sản phẩm. & Biên bản họp / Email phê duyệt. \\
 \end{longtable}\endgroup
 
 \subsubsection{Lưu trữ và kiểm soát phiên bản}
 \enlargethispage{3\baselineskip}
 
-Sau khi thu thập đầy đủ phê duyệt, PM tiến hành đóng gói và đóng đếm Project Baseline V1.0 làm mốc tham chiếu duy nhất cho công tác đo lường hiệu quả thực thi trong các giai đoạn tiếp theo. Mọi điều chỉnh về Phạm vi, Lịch trình hay Chi phí phát sinh phải tuân thủ nghiêm ngặt quy trình Quản lý thay đổi (G07) và chỉ có hiệu lực khi ban hành phiên bản Baseline điều chỉnh chính thức (V1.1, V2.0).
+Sau khi có đủ xác nhận, PM lưu Project Baseline V1.0 (bản PDF và bảng tính) trên Confluence ở chế độ chỉ đọc và dùng làm mốc so sánh kế hoạch với thực tế. Mọi thay đổi về phạm vi, lịch hoặc chi phí đều đi qua quy trình quản lý thay đổi (G07); thay đổi được duyệt sẽ được ghi vào một phiên bản baseline mới (V1.1, V2.0), còn V1.0 vẫn được giữ nguyên để đối chiếu.

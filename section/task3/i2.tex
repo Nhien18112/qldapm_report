@@ -44,11 +44,11 @@ Kế hoạch này không thể lập chi tiết ở Task 2 vì phụ thuộc và
 
 Toàn bộ backend I2 được hoàn thành ngày 12/11. Đăng ký, đưa vào danh sách chờ, đôn người chờ và ghi yêu cầu gửi email đều nằm trong \textbf{cùng một transaction}: nếu bất kỳ bước nào lỗi thì toàn bộ thao tác bị hủy, không có trường hợp đăng ký thành công nhưng mất email, hoặc gửi email cho một đăng ký không tồn tại. Email được gửi qua dịch vụ Brevo sau khi dữ liệu đã lưu; lỗi tạm thời của nhà cung cấp được thử lại tối đa 5 lần.
 
-Cùng ngày, nhóm tái cấu trúc backend thành ba tầng (điều khiển, nghiệp vụ, truy cập dữ liệu) có giao diện rõ ràng. Việc này \textbf{không có trong baseline} nhưng giúp I2 và I3 thêm chức năng mà không phải viết lại phần truy cập dữ liệu. Giao diện I2 được hoàn thành và hợp nhất ngày 18/11.
+Cùng ngày, nhóm tái cấu trúc backend thành ba tầng (điều khiển, nghiệp vụ, truy cập dữ liệu) có giao diện rõ ràng. Việc này \textbf{không có trong baseline} nhưng giúp I2 và I3 thêm chức năng mà không phải viết lại phần truy cập dữ liệu. Giao diện I2 được hoàn thành và merge vào nhánh tính năng I2 ngày 18/11.
 
 \subsubsection{Kiểm thử}
 
-Kiểm thử I2 gồm 29 unit test và bộ kiểm thử tích hợp chạy qua HTTP thật, với PostgreSQL thật và một dịch vụ email giả lập để không gửi thư tới người thật.
+Kiểm thử I2 gồm 29 unit test (lũy kế từ I1, trong đó 12 test mới cho I2) và bộ kiểm thử tích hợp chạy qua HTTP thật, với PostgreSQL thật và một dịch vụ email giả lập để không gửi thư tới người thật.
 
 \begin{table}[H]
 \centering\small
@@ -76,7 +76,7 @@ Ngoài bộ test, nhóm gửi thử thành công một email thật qua Brevo.
     \item \textbf{CR-05 và góp ý tiến độ chậm (09/11):} thời gian còn lại giảm 26\%. Ngày 09/11 dành cho demo CP1 và tiếp nhận thay đổi. Từ 10/11 nhóm áp dụng PA3: làm gộp A07.1--A07.3 trong một đợt vì chúng dùng chung một transaction (backend I2 hoàn thành ngày 12/11), và bắt đầu backend I3 ngay sau đó.
     \item \textbf{Công việc ngoài kế hoạch:} tái cấu trúc backend tốn $\approx$ 12 giờ công (Mục \ref{sec:t3-actual}).
     \item \textbf{Điều chuyển nhân sự:} phần backend đăng ký, email mà Task 1.7 giao cho PM được chuyển sang BE (rủi ro AR6, Mục \ref{sec:t3-risk}).
-    \item \textbf{Thiếu BA từ đầu I2} (AR9): thành viên BA bận việc làm thêm và không tham gia. Việc làm rõ quy tắc nghiệp vụ do PM đảm nhận, thiết kế test I2 do QA đảm nhận.
+    \item \textbf{Thiếu BA từ đầu I2} (AR9): thành viên BA bận công việc cá nhân và không tham gia. Việc làm rõ quy tắc nghiệp vụ do PM đảm nhận, thiết kế test I2 do QA đảm nhận.
     \item \textbf{Các thay đổi chưa được khách hàng xác nhận} (NR7): hệ quả trực tiếp của việc thiếu BA, người được giao trao đổi nghiệp vụ với khách hàng.
 \end{itemize}
 
@@ -103,4 +103,4 @@ RA06 & 09/11 & 12/11 & +3 & 1,2 & 1,2 & 0\\
 \end{table}
 \noindent{\footnotesize Không tính 12 giờ tái cấu trúc ngoài kế hoạch.}
 
-\textbf{CP2} (kế hoạch 19/11): các điều kiện kỹ thuật ở Mục 2.5 đều đạt (đăng ký, hủy, sức chứa, danh sách chờ, email; test đồng thời và regression I1). I2 được hợp nhất ngày 18/11, \textbf{sớm 1 ngày}. Còn thiếu biên bản review và xác nhận của khách hàng về các quy tắc nghiệp vụ.
+\textbf{CP2} (kế hoạch 19/11): các điều kiện kỹ thuật ở Mục 2.5 đều đạt (đăng ký, hủy, sức chứa, danh sách chờ, email; test đồng thời và regression I1). Chức năng I2 hoàn thành ngày 18/11, \textbf{sớm 1 ngày}; I2 được merge vào nhánh tính năng, chưa vào nhánh chính (NR5). Còn thiếu biên bản review và xác nhận của khách hàng về các quy tắc nghiệp vụ.
