@@ -7,7 +7,7 @@
     \item \textbf{Phát triển theo increment có checkpoint.} Mỗi increment kết thúc bằng một bộ test chạy lại được, nên I2, I3 không làm hỏng I1. Lỗi phát hiện ở increment nào được sửa ngay trong increment đó.
     \item \textbf{Đầu tư sớm vào kiểm thử tranh chấp và transaction.} Rủi ro lớn nhất về dữ liệu (AR1) không xảy ra nhờ khóa sự kiện và ràng buộc UNIQUE; test đồng thời (6 sinh viên tranh 1 chỗ) được viết ngay trong I2 nên chứng minh điều này sớm, không đợi đến A12.
     \item \textbf{Ghi lại quyết định phạm vi bằng văn bản.} Nhờ có nhật ký quyết định phạm vi, nhóm dựng lại được change log CR-01..10 với đầy đủ ngày và lý do, dù phần lớn các CR này chưa được khách hàng phê duyệt.
-    \item \textbf{Bảo toàn baseline.} Baseline V1.0 được giữ nguyên, mọi thay đổi đi qua change log, nên nhóm tính được độ lệch công sức là +3,5\% so với V1.0 và +7,2\% so với V2.0 thay vì chỉ so với bản kế hoạch đã sửa.
+    \item \textbf{Bảo toàn baseline.} Baseline V1.0 được giữ nguyên, mọi thay đổi đi qua change log, nên nhóm tính được độ lệch công sức là +0,3\% so với V1.0 và +3,9\% so với V2.0 thay vì chỉ so với bản kế hoạch đã sửa.
 \end{itemize}
 
 \subsubsection{Những điều sẽ thay đổi}

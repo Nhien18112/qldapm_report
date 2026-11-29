@@ -11,11 +11,11 @@ Số liệu thực tế đến 27/11 lấy từ Mục \ref{sec:t3-actual}; giai 
 \begin{tabularx}{\linewidth}{@{}p{.15\linewidth}p{.21\linewidth}p{.25\linewidth}X@{}}
 \toprule
 \textbf{Khía cạnh} & \textbf{Baseline V1.0} & \textbf{Thực tế / dự báo} & \textbf{Nhận xét}\\\midrule
-Công sức & 331,6 giờ & 306,2 giờ đến 27/11 + 37,0 giờ giai đoạn kết thúc = \textbf{343,2 giờ} & +3,5\% so với V1.0, +7,2\% so với V2.0 (320,1 giờ); nằm trong quỹ dự phòng 63,4 giờ.\\
+Công sức & 331,6 giờ & 306,2 giờ đến 27/11 + 26,5 giờ giai đoạn kết thúc = \textbf{332,7 giờ} & +0,3\% so với V1.0, +3,9\% so với V2.0 (320,1 giờ); nằm trong quỹ dự phòng 63,4 giờ.\\
 Thời gian trôi & 26/10--06/12 (41 ngày) & 26/10--29/11 (34 ngày) & Ngắn hơn 7 ngày do CR-05.\\
-Chi phí nhân sự & 25.864.800 VNĐ & 343,2 $\times$ 78.000 = 26.769.600 VNĐ & +3,5\%, theo công sức.\\
+Chi phí nhân sự & 25.864.800 VNĐ & 332,7 $\times$ 78.000 = 25.950.600 VNĐ & +0,3\%, theo công sức.\\
 Chi phí hạ tầng & 728.000 VNĐ & 0 VNĐ & Gói miễn phí (CR-04).\\
-Tổng chi phí & 26.592.800 VNĐ & 26.769.600 VNĐ & +0,7\%: phần vượt về nhân sự gần như được bù bởi hạ tầng.\\
+Tổng chi phí & 26.592.800 VNĐ & 25.950.600 VNĐ & $-$2,4\%: nhân sự vượt nhẹ nhưng hạ tầng 0 VNĐ nên tổng thấp hơn V1.0. Con số này không mâu thuẫn với $CPI$ = 0,92 tại 27/11: $CPI$ đo hiệu quả trên phần việc đã làm, còn tổng thấp vì một phần nghiệm thu bị cắt và hạ tầng miễn phí.\\
 Phạm vi & Phạm vi MVP ở Task 1.4; xuất Excel/CSV & 24 use case (gồm đổi mật khẩu); chỉ CSV & 10 CR: 3 thu hẹp, 3 mở rộng, 1 thay đổi thiết kế, 1 hoãn, 2 ràng buộc (Bảng \ref{tab:t3-cr-summary}).\\
 Chất lượng & Đạt toàn bộ TC nghiệm thu core & Mọi bộ test tự động đạt; A12 thu gọn; M5 hoãn & Xem Mục \ref{sec:t3-quality}.\\
 Rủi ro & Tổng $RE$ = 33,8 giờ & 5 rủi ro xảy ra (AR3, AR6, AR7, AR9, AR10) + 4 rủi ro mới đã xảy ra & Xem Mục \ref{sec:t3-risk}.\\
@@ -76,7 +76,7 @@ Chỉ CP1 có buổi demo với khách hàng (09/11); các checkpoint còn lại
     \item \textbf{I2 bị ước lượng cao (A07.1--A07.3: 42 $\to$ 29,5 giờ, $-$30\%).} Ước lượng coi ba hoạt động độc lập, trong khi chúng dùng chung một transaction; sau CR-05 nhóm chủ động làm gộp chúng trong một đợt. Kiến trúc phân tầng và bộ test từ I1 cũng được dùng lại.
     \item \textbf{Môi trường bị ước lượng thấp (A03: 8 $\to$ 10 giờ, trễ 4 ngày).} Không tính thời gian xử lý khác biệt giữa Windows và Docker. Đây là rủi ro AR3 đã dự báo nhưng biện pháp RA chưa đủ sớm.
     \item \textbf{Bỏ sót công việc tích hợp và vận hành (24 giờ phát sinh).} Baseline không có hoạt động cho tái cấu trúc, rate limit, migration, backup, CI. Đây là các việc phải làm khi đưa hệ thống lên môi trường thật, nhưng lúc lập kế hoạch nhóm chưa có kinh nghiệm nên không lường trước.
-    \item \textbf{Bù trừ giữa các sai số.} Sai số theo từng hoạt động dao động từ khoảng $-$30\% (I2) đến +72\% (A05.2); tổng công sức chỉ lệch +3,5\% là do các sai số ngược chiều bù cho nhau, không phải do từng ước lượng đều sát.
+    \item \textbf{Bù trừ giữa các sai số.} Sai số theo từng hoạt động dao động từ khoảng $-$30\% (I2) đến +72\% (A05.2); tổng công sức chỉ lệch +0,3\% so với V1.0 là do các sai số ngược chiều bù cho nhau và khoảng 22 giờ nghiệm thu không thực hiện (11,5 giờ theo PA3 và 10,5 giờ còn lại của A12.1), không phải do từng ước lượng đều sát.
 \end{enumerate}
 
 \subsubsection{Các quyết định quản lý quan trọng}
