@@ -6,7 +6,7 @@
 
 \textbf{Ngày thực tế} được lấy từ bằng chứng kiểm chứng được: commit đầu tiên chứa đầy đủ chức năng, ngày merge, hoặc ngày của biên bản kiểm thử trong repository.
 
-\textbf{Giờ công thực tế} được tổng hợp từ \textbf{bảng chấm công} của nhóm: mỗi thành viên ghi số giờ đã làm cho từng hoạt động của baseline và cho từng tuần, kèm nguồn đối chiếu như commit, tin nhắn nhóm hoặc lịch học. PM tổng hợp, kiểm tra tổng theo hoạt động khớp với tổng theo tuần của từng người, và đối chiếu các hoạt động lập trình với lịch sử commit. Các việc không có trong baseline được ghi thành dòng ``phát sinh'' riêng.
+\textbf{Giờ công thực tế} được tổng hợp từ bảng chấm công của nhóm. Mỗi thành viên ghi số giờ đã làm cho từng hoạt động của baseline và cho từng tuần, kèm nguồn đối chiếu như commit, tin nhắn nhóm hoặc lịch học. PM tổng hợp, kiểm tra tổng theo hoạt động khớp với tổng theo tuần của từng người, và đối chiếu các hoạt động lập trình với lịch sử commit. Các việc không có trong baseline được ghi thành dòng ``phát sinh'' riêng.
 
 \subsubsubsection{Ngày thực tế và công sức của các hoạt động chính}
 
@@ -118,7 +118,7 @@ Thanh xám là lịch kế hoạch V1.0; hình thoi là ngày hoàn thành thự
 \caption{Lịch kế hoạch V1.0 và ngày hoàn thành thực tế các hoạt động phát triển}\label{fig:t3-tracking-gantt}
 \end{figure}
 
-Biểu đồ cho thấy rõ hai giai đoạn: đến CP1, các hoạt động trễ do A03 (hình thoi bên phải thanh); từ I2, hầu hết hoạt động hoàn thành sớm hơn kế hoạch, riêng A07.1 và A10.1 trễ 1 ngày. Các hoạt động A07.1--A07.3 có cùng một ngày hoàn thành vì được gộp làm chung (Mục \ref{sec:t3-actual}).
+Biểu đồ chia thành hai giai đoạn. Đến CP1, các hoạt động bị trễ do A03 (hình thoi nằm bên phải thanh). Từ I2, hầu hết hoạt động hoàn thành sớm hơn kế hoạch, chỉ A07.1 và A10.1 trễ 1 ngày. A07.1--A07.3 có cùng ngày hoàn thành vì được gộp làm chung theo PA3 (Mục \ref{sec:t3-change}).
 
 
 \subsubsubsection{Công việc phát sinh ngoài baseline}
@@ -126,12 +126,12 @@ Biểu đồ cho thấy rõ hai giai đoạn: đến CP1, các hoạt động tr
 \begin{table}[H]
 \centering\small
 \caption{Công việc không có trong Project Baseline V1.0}\label{tab:t3-unplanned}
-\begin{tabularx}{\linewidth}{@{}p{.10\linewidth}p{.30\linewidth}X p{.09\linewidth}@{}}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.10\linewidth}>{\RaggedRight\arraybackslash}p{.30\linewidth}>{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}p{.09\linewidth}@{}}
 \toprule
 \textbf{Ngày} & \textbf{Công việc} & \textbf{Lý do thực hiện} & \textbf{Giờ TT}\\\midrule
-12/11 & Tái cấu trúc backend phân tầng (\texttt{4d56706}) & Tránh viết lại tầng dữ liệu khi thêm I2/I3. Phần lớn là di chuyển mã nên chỉ tính một nửa số dòng thay đổi. & 12,0\\
+12/11 & Tái cấu trúc backend phân tầng (\texttt{4d56706}) & Tránh phải viết lại tầng dữ liệu khi thêm I2, I3. Phần lớn thay đổi là di chuyển mã, nên khi ước giờ công chỉ tính một nửa số dòng thay đổi. & 12,0\\
 25/11 & Rà soát hệ thống: giới hạn đăng nhập sai, quản lý phiên bản database, sao lưu và khôi phục, kiểm thử tự động (\texttt{275bfb9}) & Điều kiện cần để đưa lên cloud an toàn; không có hoạt động tương ứng trong A11. & 10,0\\
-26/11 & Chỉnh mẫu email (\texttt{13c81af}) & Cải thiện nội dung thư sau khi xem thư thật. & 2,0\\
+26/11 & Chỉnh mẫu email (\texttt{13c81af}) & Cải thiện nội dung email sau khi xem email thật. & 2,0\\
 \midrule
 \multicolumn{3}{@{}r}{\textbf{Tổng công việc phát sinh}} & \textbf{24,0}\\
 \bottomrule
@@ -142,10 +142,10 @@ Biểu đồ cho thấy rõ hai giai đoạn: đến CP1, các hoạt động tr
 
 \begin{enumerate}
     \item \textbf{Giai đoạn đầu trễ và tốn công hơn.} A03 trễ 4 ngày kéo A05.2 trễ 3 ngày. A05.2 vượt 13 giờ (+72\%), là sai lệch lớn nhất, vì ước lượng chỉ tính một lượt giao diện, không tính phần thiết kế lại theo nhận diện HCMUT.
-    \item \textbf{I2 hoàn thành sớm và ít công hơn.} A07.1--A07.3 dùng 29,5 giờ so với 42 giờ kế hoạch ($-$30\%). Nguyên nhân chính là quyết định fast-tracking sau CR-05 (Mục \ref{sec:t3-change}); ngoài ra kiến trúc phân tầng vừa tái cấu trúc giúp thêm tính năng nhanh; ba hoạt động được làm chung vì cùng một transaction. Nhóm có dùng công cụ AI hỗ trợ lập trình, được khai báo ở Mục \ref{sec:ai-declaration}. Tuy nhiên phần tiết kiệm này gần như bị bù lại bởi 12 giờ tái cấu trúc ngoài kế hoạch.
-    \item \textbf{I3 sát ước lượng.} A09--A10 dùng 44 giờ so với 40 giờ (+10\%), phần vượt đến từ audit bảo mật QR.
-    \item \textbf{Tích hợp dồn về cuối.} Mỗi increment được merge vào nhánh kế tiếp thay vì nhánh chính, nên đến 25/11 mới tích hợp toàn bộ, phát sinh 10 giờ rà soát ngoài kế hoạch.
-    \item \textbf{Tổng thể.} Đến 27/11, công sức thực tế là 306,2 giờ so với 302,2 giờ kế hoạch cho T1--T5 (+1,3\%). Công việc phát sinh (24 giờ) được bù bởi phần tiết kiệm ở I2 và các hoạt động chưa bắt đầu (A12.2, A14.1).
+    \item \textbf{I2 hoàn thành sớm và ít công hơn.} A07.1--A07.3 dùng 29,5 giờ so với 42 giờ kế hoạch ($-$30\%). Nguyên nhân chính là nhóm gộp A07.1--A07.3 thành một đợt theo PA3 (Mục \ref{sec:t3-change}), vì cả ba dùng chung một transaction. Kiến trúc phân tầng vừa tái cấu trúc cũng làm việc thêm tính năng nhanh hơn, và nhóm có dùng công cụ AI hỗ trợ lập trình (Mục \ref{sec:ai-declaration}). Phần tiết kiệm này gần như bị bù lại bởi 12 giờ tái cấu trúc ngoài kế hoạch.
+    \item \textbf{I3 sát ước lượng.} A09--A10 dùng 44 giờ so với 40 giờ (+10\%), phần vượt là do rà soát bảo mật QR (CR-07).
+    \item \textbf{Tích hợp dồn về cuối.} Mỗi increment được merge vào nhánh của increment kế tiếp, không merge vào nhánh chính. Vì vậy đến 25/11 nhóm mới tích hợp toàn bộ và phát sinh 10 giờ rà soát ngoài kế hoạch.
+    \item \textbf{Tổng thể.} Đến 27/11, công sức thực tế là 306,2 giờ, so với 302,2 giờ kế hoạch cho T1--T5. So với giá trị đã hoàn thành ($EV$ = 280,6 giờ), nhóm dùng nhiều hơn 25,6 giờ ($CPI$ = 0,92), phần lớn do 24 giờ công việc phát sinh; phần tiết kiệm ở I2 chỉ bù được một phần. Chênh lệch nhỏ giữa thực tế và kế hoạch không phải là tiết kiệm: A12.2 và A14.1 chưa bắt đầu, nên dự án đang chậm tiến độ ($SPI$ = 0,96).
 \end{enumerate}
 
 \subsubsubsection{Chỉ số giá trị thu được (EVM) tại ngày 27/11/2026}
@@ -186,6 +186,6 @@ $SPI = EV/PV = 280{,}6 / 293{,}6 = 0{,}96$ \qquad $CPI = EV/AC = 280{,}6 / 306{,
 \caption{Đường cong S: công sức tích lũy kế hoạch và thực tế}\label{fig:t3-scurve}
 \end{figure}
 
-Đường thực tế nằm trên đường kế hoạch từ T2 đến T4 (tốn công sớm hơn dự kiến) và gặp lại ở T5. Điểm EV nằm dưới cả hai đường, phản ánh $SPI$ và $CPI$ nhỏ hơn 1 tại ngày đo.
+Đường thực tế nằm trên đường kế hoạch từ T2 đến T4, nghĩa là nhóm tốn công sớm hơn dự kiến; hai đường gặp lại ở T5. Điểm EV nằm dưới cả hai đường vì $SPI$ và $CPI$ tại ngày đo đều nhỏ hơn 1.
 
-$SPI = 0{,}96$ cho thấy dự án chậm nhẹ tại ngày đo, chủ yếu do A12 (integration test) mới thực hiện một phần; sau đó A12 được thu gọn theo CR-05 thay vì hoàn thành đầy đủ. Các chức năng phần mềm đều đã hoàn thành. $CPI = 0{,}92$ cho thấy mỗi giờ công tạo ra khoảng 0,92 giờ giá trị kế hoạch, do 24 giờ công việc phát sinh. Nếu hiệu suất này giữ nguyên, ước tính tổng công sức khi hoàn thành là $EAC = BAC / CPI = 331{,}6 / 0{,}92 \approx 360$ giờ, vẫn nằm trong quỹ dự phòng 63,4 giờ (tổng năng lực 395 giờ).
+$SPI = 0{,}96$ cho thấy dự án chậm nhẹ tại ngày đo, chủ yếu vì A12 (integration test) mới làm được một phần. Sau đó A12 được thu gọn theo CR-05 và không hoàn thành đầy đủ. Các chức năng phần mềm đều đã xong. $CPI = 0{,}92$ nghĩa là mỗi giờ công tạo ra khoảng 0,92 giờ giá trị kế hoạch, do có 24 giờ công việc phát sinh. Nếu hiệu suất này giữ nguyên, tổng công sức ước tính khi hoàn thành là $EAC = BAC / CPI = 331{,}6 / 0{,}92 \approx 360$ giờ. Con số này vẫn nằm trong quỹ dự phòng 63,4 giờ (tổng năng lực 395 giờ).

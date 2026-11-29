@@ -4,13 +4,13 @@
 
 \tasksubheading{Mô hình tổ chức nhóm dự án}
 
-Nhóm dự án được tổ chức theo mô hình cấu trúc phẳng (\textit{Flat Structure}), phù hợp với quy mô 5 thành viên. Mô hình này hạn chế các tầng quản lý trung gian, cho phép các thành viên trao đổi trực tiếp, phối hợp giải quyết vấn đề và tham gia đóng góp vào các quyết định của dự án. Một thành viên đảm nhiệm vai trò quản lý dự án để điều phối công việc và theo dõi tiến độ; các thành viên còn lại chịu trách nhiệm về những lĩnh vực chuyên môn được phân công.
+Nhóm dự án được tổ chức theo mô hình cấu trúc phẳng (\textit{Flat Structure}), phù hợp với quy mô 5 thành viên. Mô hình này không có nhiều tầng quản lý trung gian nên các thành viên trao đổi trực tiếp với nhau và cùng tham gia các quyết định của dự án. Một thành viên đảm nhiệm vai trò quản lý dự án để điều phối công việc và theo dõi tiến độ; các thành viên còn lại chịu trách nhiệm về những lĩnh vực chuyên môn được phân công.
 
 Những quyết định về kiến trúc và kế hoạch triển khai được thảo luận trong nhóm và ghi nhận trên Confluence. Những thay đổi ảnh hưởng đến phạm vi (\textit{scope}) hoặc \textit{Project Baseline} được nhóm đánh giá tác động và trình đại diện \textit{Client} xác nhận trước khi thực hiện.
 
-Nhóm phân công mỗi thành viên phụ trách một vai trò chính, đồng thời hỗ trợ các công việc liên quan trong phạm vi chuyên môn phù hợp. Các lập trình viên kiêm nhiệm kiểm thử chéo và kiểm duyệt mã nguồn; BA hỗ trợ QA làm rõ các tình huống kiểm thử nghiệp vụ. Mỗi tác vụ trên Jira có một người chịu trách nhiệm chính và xác định người phối hợp hoặc kiểm tra khi cần thiết. Cách tổ chức này giúp phân định trách nhiệm rõ ràng mà vẫn duy trì tính linh hoạt trong quá trình thực hiện dự án.
+Mỗi thành viên phụ trách một vai trò chính và hỗ trợ thêm các việc gần với chuyên môn của mình. BA hỗ trợ QA làm rõ các tình huống kiểm thử nghiệp vụ.
 
-Thành viên PM kiêm hỗ trợ Backend ở các phần việc cấu hình email, tạo dữ liệu giả lập, quản lý sự kiện, đăng ký/hủy, email, điểm danh thủ công và xuất CSV/Excel. Thành viên BA hỗ trợ thiết kế mockups, giao diện tài khoản/phân quyền và giao diện báo cáo. Mỗi tác vụ có một người thực hiện chính và người kiểm tra riêng; thời gian kiêm nhiệm được tính chung với công việc chính của cùng thành viên.
+Thành viên PM kiêm hỗ trợ Backend ở các phần việc cấu hình email, tạo dữ liệu giả lập, quản lý sự kiện, đăng ký/hủy, điểm danh thủ công và xuất CSV/Excel. Thành viên BA hỗ trợ thiết kế mockups, giao diện tài khoản/phân quyền và giao diện báo cáo. Thời gian kiêm nhiệm được tính chung với công việc chính của cùng thành viên.
 
 \tasksubheading{Cơ cấu tổ chức nhóm dự án}
 
@@ -41,7 +41,7 @@ Các đường nối trong Hình~\ref{fig:project-team-organization} minh họa 
 
 \tasksubheading{Nguyên tắc kiêm nhiệm và kiểm tra chéo}
 
-Nhóm thống nhất phân công 5 thành viên vào 5 vai trò chính như Bảng~\ref{tab:team-role-assignment}. Việc phân công một người phụ trách mỗi vai trò giúp xác định đầu mối chịu trách nhiệm rõ ràng; các nhiệm vụ hỗ trợ và kiểm tra chéo vẫn được thực hiện để duy trì khả năng phối hợp trong nhóm.
+Nhóm thống nhất phân công 5 thành viên vào 5 vai trò chính như Bảng~\ref{tab:team-role-assignment}. Mỗi vai trò có một người làm đầu mối.
 
 \begin{table}[H]
 \centering
@@ -65,24 +65,24 @@ Nhóm thống nhất phân công 5 thành viên vào 5 vai trò chính như Bả
 \label{tab:team-role-assignment}
 \end{table}
 
-Bên cạnh trách nhiệm chính, các lập trình viên tham gia kiểm thử chéo và kiểm duyệt mã nguồn cho nhau trong phạm vi chuyên môn phù hợp. Người tạo \textit{Pull Request} không tự phê duyệt thay cho người kiểm duyệt độc lập; mã nguồn phải nhận được sự chấp thuận từ ít nhất một thành viên khác theo quy trình tại Mục~1.7.2. Việc lập trình viên tự kiểm thử phần việc của mình không thay thế hoạt động kiểm tra chéo hoặc kiểm thử tích hợp của nhóm.
+Mỗi tác vụ trên Jira có một người thực hiện chính và một người kiểm tra riêng. Ngoài phần việc chính, các lập trình viên kiểm thử chéo và review mã nguồn cho nhau. Người tạo \textit{Pull Request} không tự phê duyệt thay cho người kiểm duyệt độc lập; mã nguồn phải nhận được sự chấp thuận từ ít nhất một thành viên khác theo quy trình tại Mục~1.7.2. Việc lập trình viên tự kiểm thử phần việc của mình không thay thế hoạt động kiểm tra chéo hoặc kiểm thử tích hợp của nhóm.
 
-Quy tắc kiểm duyệt độc lập áp dụng cả khi PM và BA kiêm lập trình: BE review Backend của PM; FE review mockups/UI của BA; QA review seed và kiểm thử độc lập. PM điều phối xử lý dựa trên kết quả kiểm tra. Người tạo không tự phê duyệt phần mình viết; vai trò quản lý hoặc phân tích nghiệp vụ không thay thế review kỹ thuật và kiểm thử.
+Quy tắc kiểm duyệt độc lập áp dụng cả khi PM và BA kiêm lập trình: BE review Backend của PM; FE review mockups/UI của BA; QA review seed và kiểm thử độc lập. PM điều phối xử lý dựa trên kết quả kiểm tra. Vai trò quản lý hoặc phân tích nghiệp vụ không thay thế review kỹ thuật và kiểm thử.
 
 Trách nhiệm ghi biên bản họp được luân phiên giữa các thành viên và xác định ở đầu mỗi buổi họp. Biên bản, quyết định và tài liệu nghiệp vụ được lưu trên Confluence; tiến độ và lỗi được theo dõi trên Jira; mã nguồn được quản lý trên GitHub. Zalo phục vụ trao đổi nhanh hằng ngày, còn Google Meet được sử dụng cho các buổi họp chính thức theo kế hoạch giao tiếp tại Mục~1.7.3.
 
 \subsubsection{Relevant Standards and Procedures (Tiêu chuẩn và Quy trình dự án)}
 
-Việc thiết lập các tiêu chuẩn và quy trình làm việc rõ ràng là nền tảng để bảo đảm tính nhất quán, minh bạch và chất lượng của sản phẩm phần mềm xuyên suốt vòng đời dự án. Nhóm áp dụng các quy trình quản lý và kỹ thuật sau:
+Nhóm thống nhất các quy trình sau từ tuần đầu:
 
 \begin{itemize}
-    \item \textbf{Quản lý dự án và tài liệu (Project and Documentation Management):} Dự án sử dụng hệ sinh thái Atlassian để quản lý tiến độ và tri thức. Jira Software được sử dụng làm công cụ cốt lõi để theo dõi vòng đời của từng tác vụ (\textit{Issue Tracking}), quản lý danh sách công việc (\textit{Backlog}) và phân công nguồn lực. Song song đó, Confluence, với phiên bản miễn phí hỗ trợ nhóm dưới 10 người, đóng vai trò là không gian lưu trữ tài liệu tập trung (\textit{Single Source of Truth}), nơi nhóm biên soạn và lưu trữ biên bản họp (\textit{Meeting Minutes}), đặc tả API và tài liệu kiến trúc hệ thống.
+    \item \textbf{Quản lý dự án và tài liệu (Project and Documentation Management):} Nhóm dùng Jira Software để theo dõi trạng thái từng tác vụ, quản lý \textit{Backlog} và phân công công việc. Confluence (bản miễn phí, tối đa 10 người dùng) là nơi nhóm viết và lưu biên bản họp, đặc tả API và tài liệu kiến trúc hệ thống.
 
-    \item \textbf{Quy trình quản lý mã nguồn (Version Control System):} Toàn bộ mã nguồn của dự án được lưu trữ và quản lý phiên bản tập trung trên GitHub. Nhóm áp dụng chiến lược phân nhánh \textit{Feature Branch Workflow} để bảo đảm tính ổn định của mã nguồn chính. Mọi tính năng mới hoặc bản vá lỗi phải được phát triển trên một nhánh riêng biệt (\textit{feature branch}) tách ra từ nhánh phát triển gốc. Mã nguồn chỉ được sáp nhập (\textit{merge}) thông qua \textit{Pull Request} sau khi hoàn thành các bước kiểm duyệt kỹ thuật.
+    \item \textbf{Quy trình quản lý mã nguồn (Version Control System):} Toàn bộ mã nguồn của dự án được lưu trữ và quản lý phiên bản tập trung trên GitHub. Nhóm dùng cách phân nhánh \textit{Feature Branch Workflow} để giữ nhánh chính ổn định. Mọi tính năng mới hoặc bản vá lỗi được phát triển trên một nhánh riêng (\textit{feature branch}) tách ra từ nhánh phát triển gốc. Mã nguồn chỉ được sáp nhập (\textit{merge}) thông qua \textit{Pull Request} sau khi hoàn thành các bước kiểm duyệt kỹ thuật.
 
-    \item \textbf{Tiêu chuẩn công nghệ và lập trình (Coding Standards):} Dự án định hướng sử dụng Java Spring Boot cho hệ thống Backend nhằm hỗ trợ xử lý nghiệp vụ và bảo mật, kết hợp Angular cho nền tảng Frontend để xây dựng giao diện tương tác. Thành viên phải tuân thủ các quy chuẩn viết mã (\textit{Coding Conventions}) của từng ngôn ngữ, bao gồm quy tắc đặt tên biến/hàm, cấu trúc thư mục và các nguyên tắc \textit{Clean Code} nhằm nâng cao khả năng đọc hiểu và bảo trì mã nguồn.
+    \item \textbf{Tiêu chuẩn công nghệ và lập trình (Coding Standards):} Dự án dùng Java Spring Boot cho Backend và Angular cho Frontend. Thành viên tuân theo quy chuẩn viết mã (\textit{Coding Conventions}) của từng ngôn ngữ, gồm quy tắc đặt tên biến/hàm, cấu trúc thư mục và các nguyên tắc \textit{Clean Code} để mã dễ đọc và dễ bảo trì.
 
-    \item \textbf{Tiêu chuẩn nghiệm thu (Definition of Done -- DoD):} Một tác vụ lập trình chỉ được xem là hoàn thành (\textit{Done}) khi đáp ứng đầy đủ các điều kiện sau:
+    \item \textbf{Điều kiện hoàn thành (Definition of Done -- DoD):} Một tác vụ lập trình chỉ được xem là hoàn thành (\textit{Done}) khi đáp ứng đầy đủ các điều kiện sau:
     \begin{itemize}
         \item mã nguồn biên dịch thành công và ứng dụng vận hành không phát sinh lỗi thực thi (\textit{runtime error}) trên môi trường phát triển;
         \item vượt qua các kịch bản kiểm thử đơn vị (\textit{Unit Test}) cơ bản;
@@ -105,7 +105,7 @@ Việc thiết lập các tiêu chuẩn và quy trình làm việc rõ ràng là
 
 \subsubsection{Communication Methods (Phương thức giao tiếp)}
 
-Để duy trì sự đồng bộ thông tin và bảo đảm khả năng phản ứng trước các rủi ro hoặc thay đổi yêu cầu, nhóm thiết lập kế hoạch giao tiếp (\textit{Communication Plan}) kết hợp giữa các kênh trao đổi tức thời và các buổi họp định kỳ.
+Nhóm dùng các kênh giao tiếp sau (\textit{Communication Plan}), gồm kênh nhắn tin nhanh và các buổi họp định kỳ:
 
 \begin{itemize}
     \item \textbf{Kênh trao đổi hằng ngày (Daily Communication):} Nhóm sử dụng Zalo làm kênh giao tiếp nội bộ cho các hoạt động trao đổi tức thời. Kênh này được sử dụng để thông báo các cập nhật nhanh, trao đổi về các trở ngại kỹ thuật (\textit{blocker}) phát sinh trong quá trình phát triển và nhắc nhở tiến độ của các tác vụ trên Jira.

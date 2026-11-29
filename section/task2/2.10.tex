@@ -1,11 +1,11 @@
 \subsection{Phân bổ nguồn lực (Resource Allocation)}
 \label{sec:resource-allocation}
 
-Dựa trên cấu trúc phân rã công việc (WBS tại Mục 2.7) và kế hoạch quản lý rủi ro (Mục 2.9), tổng khối lượng công việc của dự án là 331,6 giờ công, triển khai từ ngày 26/10/2026 đến ngày 06/12/2026. Nguồn lực được phân bổ dựa trên Capacity thực tế của từng nhân sự, thời gian cho các hoạt động quản lý định kỳ và khả năng sẵn sàng của hạ tầng dùng chung. Lịch trình công việc được sắp xếp theo trình tự phụ thuộc hợp lý, hướng tới mốc bàn giao sản phẩm ngày 03/12/2026 và dành 3 ngày cuối (04--06/12/2026) làm dự phòng tiến độ (Schedule Buffer).
+Dựa trên danh sách hoạt động sau điều chỉnh (Mục 2.7) và kế hoạch quản lý rủi ro (Mục 2.9), tổng khối lượng công việc của dự án là 331,6 giờ công, triển khai từ ngày 26/10/2026 đến ngày 06/12/2026. Khi phân bổ, nhóm tính theo số giờ mỗi người thực sự có được, trừ thời gian họp quản lý định kỳ và xét thời điểm hạ tầng dùng chung sẵn sàng. Công việc được xếp theo quan hệ phụ thuộc để kịp bàn giao ngày 03/12/2026; 3 ngày cuối (04--06/12/2026) để làm dự phòng tiến độ (Schedule Buffer).
 
 \subsubsection{Khả năng tham gia (Capacity)}
 
-Capacity ($C_{i,w}$) phản ánh quỹ thời gian tối đa mà thành viên $i$ cam kết dành cho dự án trong tuần $w$ sau khi đã trừ lịch học và việc cá nhân. Quỹ thời gian khả dụng cho các tác vụ kỹ thuật chuyên môn ($C^{\mathrm{khac}}_{i,w}$) được tính bằng cách trừ đi thời gian cố định cho công tác theo dõi tiến độ (G05) và rà soát rủi ro (G06):
+Capacity ($C_{i,w}$) là số giờ tối đa thành viên $i$ cam kết dành cho dự án trong tuần $w$, sau khi đã trừ lịch học và việc cá nhân. Số giờ còn lại cho việc chuyên môn ($C^{\mathrm{khac}}_{i,w}$) bằng Capacity trừ đi thời gian cố định cho theo dõi tiến độ (G05) và rà soát rủi ro (G06):
 \[C^{\mathrm{khac}}_{i,w}=C_{i,w}-h_{G05,i,w}-h_{G06,i,w}.\]
 
 \begingroup\small
@@ -30,14 +30,14 @@ QA & 13,0 & 12,0 & 13,0 & 16,0 & 14,0 & 14,0 & 82,0 \\
 
 Dự án bố trí các khung giờ làm việc linh hoạt P1/P2 từ thứ Hai đến thứ Bảy (tối đa 2 giờ/người/phiên) dựa trên thời khóa biểu cá nhân. Ngày Chủ nhật là ngày nghỉ kế hoạch.
 
-Ví dụ ở Tuần 2, QA có Capacity là 12,0 giờ công. Sau khi trừ 1,1 giờ làm nhiệm vụ quản lý (G05, G06), QA còn 10,9 giờ khả dụng cho các việc chuyên môn. Các công việc dự phòng rủi ro (RA01--RA06) cũng được tính trực tiếp vào tổng ngân sách giờ công này.
+Ví dụ ở Tuần 2, QA có Capacity là 12,0 giờ công. Sau khi trừ 1,1 giờ làm nhiệm vụ quản lý (G05, G06), QA còn 10,9 giờ khả dụng cho các việc chuyên môn. Các hoạt động ứng phó rủi ro (RA01--RA06) cũng được tính trực tiếp vào tổng ngân sách giờ công này.
 
 \subsubsection{Phân bổ công việc (Effort Allocation)}
 
 Tổng công sức kế hoạch 331,6 giờ công được chia thành ba nhóm:
 \[E = 250{,}0 \text{ (Kỹ thuật/Bàn giao)} + 70{,}5 \text{ (Quản lý/Lập kế hoạch)} + 11{,}1 \text{ (Tác vụ RA)} = 331{,}6\text{ giờ công}.\]
 
-Bảng 43 tổng hợp phân công chi tiết theo từng hoạt động. Trong đó, gói BL1 thay thế cho A04.2, A04.3 và gói BL2 thay thế cho A13, A14.2 để tối ưu quản lý.
+Bảng 43 ghi số giờ của từng người theo từng hoạt động. Gói BL1 thay cho A04.2, A04.3 và gói BL2 thay cho A13, A14.2, nên bảng có ít dòng hơn.
 
 \begingroup\small
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
@@ -71,7 +71,7 @@ A10.2 & Lập trình Xuất CSV/Excel & 4,0 & 0,0 & 0,0 & 0,0 & 1,0 & 5,0 \\
 A11 & Tích hợp, triển khai nghiệm thu & 0,0 & 0,0 & 3,0 & 2,0 & 2,0 & 7,0 \\
 A12.1 & Integration Test & 1,0 & 0,0 & 4,0 & 3,0 & 6,0 & 14,0 \\
 A12.2 & Đo chỉ tiêu, chốt Quality Evidence & 0,0 & 4,0 & 0,0 & 0,0 & 4,0 & 8,0 \\
-A14.1 & Soạn thảo User Guide & 0,0 & 1,0 & 1,0 & 1,0 & 0,0 & 3,0 \\
+A14.1 & Soạn thảo User Guide (Instructions for Running) & 0,0 & 1,0 & 1,0 & 1,0 & 0,0 & 3,0 \\
 A15.1 & Tổng hợp số liệu đánh giá & 1,0 & 0,5 & 0,0 & 0,0 & 0,5 & 2,0 \\
 A15.2 & Chốt Retrospective \& Lessons Learned & 2,0 & 1,5 & 0,5 & 0,5 & 1,5 & 6,0 \\
 A16 & Kế hoạch đóng dự án và bàn giao & 2,0 & 1,0 & 0,5 & 0,5 & 1,0 & 5,0 \\
@@ -97,7 +97,7 @@ RA06 & Làm rõ yêu cầu kỹ thuật tích hợp & 0,4 & 0,8 & 0,0 & 0,0 & 0,
 \textbf{Tổng} &  & \textbf{66,4} & \textbf{62,3} & \textbf{68,9} & \textbf{65,0} & \textbf{69,0} & \textbf{331,6} \\
 \end{longtable}\endgroup
 
-Về phân công chuyên môn: BE chịu trách nhiệm chính mảng Backend và code review (có PM hỗ trợ); FE chịu trách nhiệm chính mảng Frontend và UI (có BA hỗ trợ); QA phụ trách kiểm thử độc lập. Công sức hỗ trợ của PM và BA được tính trực tiếp vào quỹ giờ cá nhân. Khối lượng quản lý định kỳ (G05, G06) duy trì 37,5 giờ công trong 5 tuần. Tác vụ G08 (4,0 giờ công) là khoản dự phòng quản lý khi có thay đổi phát sinh và không nằm trong Baseline 331,6 giờ công.
+Về phân công chuyên môn: BE chịu trách nhiệm chính mảng Backend và code review (có PM hỗ trợ); FE chịu trách nhiệm chính mảng Frontend và UI (có BA hỗ trợ); QA phụ trách kiểm thử độc lập. Công sức hỗ trợ của PM và BA được tính trực tiếp vào quỹ giờ cá nhân. Khối lượng quản lý định kỳ (G05, G06) duy trì 37,5 giờ công cho 5 chu kỳ họp tuần (T1--T5). Tác vụ G08 (4,0 giờ công) là khoản dự phòng quản lý khi có thay đổi phát sinh và không nằm trong Baseline 331,6 giờ công.
 
 \subsubsection{Cấu trúc Activity Splitting}
 
@@ -157,10 +157,10 @@ Khách hàng & Thống nhất lịch làm việc tại các Milestone CP0, CP1, 
 
 \subsubsection{San bằng nguồn lực (Resource Leveling)}
 
-Để xử lý tình trạng quá tải nhân sự (Over-allocation), phương pháp Resource Leveling được áp dụng dựa trên điều kiện: tổng giờ phân bổ không vượt quá Capacity ($H_{i,w} \le C_{i,w}$) và lượng quá tải bằng 0 ($O_{i,w} = 0$):
+Để không ai bị quá tải, nhóm san bằng nguồn lực (Resource Leveling) với điều kiện: tổng giờ phân bổ không vượt quá Capacity ($H_{i,w} \le C_{i,w}$) và lượng quá tải bằng 0 ($O_{i,w} = 0$):
 \[H_{i,w}=\sum_a h_{a,i,w}\le C_{i,w},\qquad O_{i,w}=\max(0, H_{i,w}-C_{i,w}).\]
 
-Lịch Early Start ban đầu khiến nhóm bị quá tải 56,2 giờ công (tập trung ở Tuần 1 và Tuần 4). Sau khi dịch chuyển các tác vụ có thời gian dự trữ sang Tuần 2 và Tuần 3, tải làm việc đã được cân bằng hoàn toàn trên cả 6 tuần.
+Lịch Early Start ban đầu khiến nhóm bị quá tải 56,2 giờ công (tập trung ở Tuần 1 và Tuần 4). Sau khi dời các tác vụ còn thời gian dự trữ sang Tuần 2 và Tuần 3, không còn người nào vượt Capacity trong cả 6 tuần.
 
 \begingroup\small
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
@@ -184,7 +184,7 @@ FE & Early Start & 13,5 & 9,6 & 17,1 & 18,1 & 5,7 & 1,0 & 65,0 \\
 FE & Resource Leveled & 9,0 & 13,6 & 14,0 & 13,0 & 11,9 & 3,5 & 65,0 \\
 QA & Early Start & 22,1 & 9,0 & 4,1 & 17,6 & 15,2 & 1,0 & 69,0 \\
 QA & Resource Leveled & 13,0 & 11,6 & 9,6 & 12,1 & 14,0 & 8,7 & 69,0 \\
-\textbf{Tổng} & \textbf{Early Start} & \textbf{103,8} & \textbf{43,2} & \textbf{50,2} & \textbf{82,1} & \textbf{47,3} & \textbf{5,0} & \textbf{331,6} \\
+\textbf{Tổng} & \textbf{Early Start} & \textbf{103,8} & \textbf{43,2} & \textbf{50,2} & \textbf{82,0} & \textbf{47,4} & \textbf{5,0} & \textbf{331,6} \\
 \textbf{Tổng} & \textbf{Resource Leveled} & \textbf{63,5} & \textbf{64,0} & \textbf{61,1} & \textbf{60,2} & \textbf{53,4} & \textbf{29,4} & \textbf{331,6} \\
 \end{longtable}\endgroup
 
@@ -195,21 +195,21 @@ QA & Resource Leveled & 13,0 & 11,6 & 9,6 & 12,1 & 14,0 & 8,7 & 69,0 \\
 \label{fig:resource}
 \end{figure}
 
-Kế hoạch phân bổ chính thức ghi nhận dòng công sức theo tuần từ Tuần 1 đến Tuần 6 lần lượt là: 63,5; 64,0; 61,1; 60,2; 53,4 và 29,4 giờ công. Hình \ref{fig:resource} minh họa tính hợp lệ của lịch trình khi toàn bộ cột Workload thực tế đều nằm trong giới hạn Capacity.
+Theo kế hoạch chính thức, công sức từ Tuần 1 đến Tuần 6 lần lượt là 63,5; 64,0; 61,1; 60,2; 53,4 và 29,4 giờ công. Trên Hình \ref{fig:resource}, cột khối lượng của mỗi người đều không vượt Capacity.
 
 \subsubsection{Đánh giá phương án dời tiến độ}
 
-Nhóm đã thử nghiệm kiểm định kịch bản Nén tiến độ (Schedule Compression): "Dồn toàn bộ khối lượng Tuần 6 về Tuần 5" nhằm kết thúc sớm. Kết quả phân tích tại Bảng 47 cho thấy phương án này gây quá tải nghiêm trọng cho tất cả 5 nhân sự.
+Nhóm thử tính phương án nén tiến độ (Schedule Compression): dồn toàn bộ khối lượng Tuần 6 về Tuần 5 để kết thúc sớm. Theo Bảng 47, khi đó cả 5 người đều vượt Capacity Tuần 5, nhiều nhất là QA (8,7 giờ công).
 
 \begingroup\small
 \setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}
 \begin{longtable}{@{}lrrrrr@{}}
 \caption{Đánh giá Workload khi nén tiến độ Tuần 6 vào Tuần 5 (Đơn vị: Giờ công)}\label{tab:compression}\\
 \toprule
-\textbf{Nhân sự} & \textbf{Tải T5 gốc} & \textbf{Chuyển từ T6} & \textbf{Total Workload T5} & \textbf{Capacity T5} & \textbf{Over-allocated} \\
+\textbf{Nhân sự} & \textbf{Tải T5 gốc} & \textbf{Chuyển từ T6} & \textbf{Tổng tải T5} & \textbf{Capacity T5} & \textbf{Quá tải} \\
 \midrule\endfirsthead
 \toprule
-\textbf{Nhân sự} & \textbf{Tải T5 gốc} & \textbf{Chuyển từ T6} & \textbf{Total Workload T5} & \textbf{Capacity T5} & \textbf{Over-allocated} \\
+\textbf{Nhân sự} & \textbf{Tải T5 gốc} & \textbf{Chuyển từ T6} & \textbf{Tổng tải T5} & \textbf{Capacity T5} & \textbf{Quá tải} \\
 \midrule\endhead
 \bottomrule\endlastfoot
 PM & 7,7 & 7,5 & 15,2 & 12,0 & 3,2 \\
@@ -219,7 +219,7 @@ FE & 11,9 & 3,5 & 15,4 & 12,0 & 3,4 \\
 QA & 14,0 & 8,7 & 22,7 & 14,0 & 8,7 \\
 \end{longtable}\endgroup
 
-Do các tác vụ sau nghiệm thu A12.2 (ngày 30/11) như BL2, A16, A18.2 và A17 đòi hỏi trình tự thực hiện nối tiếp, việc giữ 29,4 giờ công sang Tuần 6 là giải pháp tối ưu, đảm bảo hoàn tất đóng gói hồ sơ và bàn giao sản phẩm chính thức vào ngày 03/12/2026.
+Các tác vụ sau nghiệm thu A12.2 (ngày 30/11) như BL2, A16, A18.2 và A17 phải làm nối tiếp nhau, nên dù có dồn giờ cũng khó rút ngắn. Vì vậy nhóm giữ 29,4 giờ công ở Tuần 6 để đóng gói hồ sơ và bàn giao sản phẩm chính thức vào ngày 03/12/2026.
 
 \begingroup\small
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
@@ -243,6 +243,6 @@ Demo \& Bàn giao sản phẩm chính thức (A17) & 03/12/2026 \\
 
 \subsubsection{Quản lý Schedule Buffer}
 
-Tổng Capacity khả dụng của nhóm trong 6 tuần là 395,0 giờ công. Chênh lệch 63,4 giờ công giữa Capacity và Baseline ($395{,}0 - 331{,}6$) đóng vai trò là quỹ nguồn lực dự phòng cho các công việc phát sinh.
+Tổng Capacity khả dụng của nhóm trong 6 tuần là 395,0 giờ công. Phần chênh lệch 63,4 giờ công giữa Capacity và Baseline ($395{,}0 - 331{,}6$) được dùng làm giờ dự phòng cho việc phát sinh.
 
-Khoảng thời gian từ ngày \textbf{04/12 đến 06/12/2026} được thiết lập làm \textbf{Schedule Buffer} (khoảng đệm tiến độ). Khoảng thời gian này dùng để xử lý các yêu cầu chỉnh sửa hoặc hoàn thiện tài liệu sau buổi demo/bàn giao (CP6 ngày 03/12/2026), đảm bảo dự án nộp báo cáo đúng hạn vào ngày 06/12/2026.
+Khoảng thời gian từ ngày \textbf{04/12 đến 06/12/2026} được thiết lập làm \textbf{Schedule Buffer} (khoảng đệm tiến độ). Khoảng này dùng để sửa theo yêu cầu hoặc hoàn thiện tài liệu sau buổi demo/bàn giao (CP6 ngày 03/12/2026), trước hạn nộp báo cáo ngày 06/12/2026.
