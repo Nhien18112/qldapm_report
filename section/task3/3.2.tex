@@ -4,12 +4,12 @@
 \subsubsection{Nhật ký dự án hàng tuần}
 \label{sec:t3-weekly}
 
-Nhật ký dưới đây ghi lại toàn bộ thời gian thực hiện. Giờ công kế hoạch lấy từ Bảng \ref{tab:ledger} (Mục 2.11); giờ công thực tế lấy từ bảng chấm công của nhóm (Mục \ref{sec:t3-effort-method}); công việc thực tế được đối chiếu với lịch sử commit và các biên bản kiểm thử. Tuần được tính từ thứ Hai đến Chủ nhật; tuần T1 bắt đầu ngày 26/10/2026.
+Bảng \ref{tab:t3-weekly} ghi lại diễn biến của dự án theo từng tuần. Giờ công kế hoạch lấy từ Bảng \ref{tab:ledger} (Mục 2.11). Giờ công thực tế lấy từ bảng chấm công của nhóm (Mục \ref{sec:t3-effort-method}), còn công việc thực tế được đối chiếu với lịch sử commit và biên bản kiểm thử. Mỗi tuần tính từ thứ Hai đến Chủ nhật; tuần T1 bắt đầu ngày 26/10/2026.
 
 \begingroup\footnotesize
 \renewcommand{\arraystretch}{1.18}
 \begin{longtable}{@{}p{.11\linewidth}p{.20\linewidth}p{.25\linewidth}p{.19\linewidth}p{.19\linewidth}@{}}
-\caption{Weekly Project Log T1--T6}\label{tab:t3-weekly}\\
+\caption{Nhật ký dự án theo tuần, T1 đến T6}\label{tab:t3-weekly}\\
 \toprule
 \textbf{Tuần / giờ} & \textbf{Kế hoạch (V1.0)} & \textbf{Thực tế (bằng chứng)} & \textbf{Vấn đề / rủi ro} & \textbf{Hành động quản lý}\\\midrule\endfirsthead
 \toprule
@@ -24,26 +24,26 @@ Giữ nhánh thiết kế/test chạy song song; dời A05.2 sang sau khi có m�
 \textbf{T2}\newline 02--08/11\newline KH: 64,0h\newline TT: 79,5h &
 A05.1, A05.2 lập trình I1; A04.1 dữ liệu thử; A06 kiểm thử I1; RA02 thử Lightsail; RA03 thử email; RA04 thử QR. &
 Smoke test local 03/11 (\texttt{b57b1aa}); tài khoản/RBAC 03/11 (\texttt{2ed54e3}); API sự kiện 04/11 (\texttt{bf9cc50}); UI I1 04--06/11; regression 07/11: 208 passed/1 skipped; PR \#1 merge 08/11. &
-A03 trễ 4 ngày; RA02 chưa làm; lỗi BUG-P2-05; QA phát hiện sức chứa Unlimited và lọc thời gian lệch đặc tả. &
+A03 trễ 4 ngày; RA02 chưa làm; lỗi BUG-P2-05; QA phát hiện sức chứa không giới hạn và lọc thời gian lệch đặc tả. &
 Chốt phạm vi 03--04/11: mỗi tài khoản một vai trò cố định (CR-01), sức chứa nguyên dương (CR-03); ưu tiên sửa BUG-P2-05.\\
 \textbf{T3}\newline 09--15/11\newline KH: 61,1h\newline TT: 69,7h &
 CP1 (09/11); A07.1, A07.2; RA01 thử tải đồng thời; RA06 làm rõ yêu cầu; BL1 dữ liệu thử I2/I3; A18.1. &
 Demo I1 cho khách hàng 09/11 (CP1): không yêu cầu thay đổi phạm vi, nhận xét tiến độ chậm, thông báo rút ngắn thời hạn 1 tuần (CR-05). PR \#2 merge 12/11; tái cấu trúc backend (\texttt{4d56706}); backend I2 hoàn chỉnh cùng ngày (\texttt{43f8c4c}), 29 unit test và HTTP test đạt; thử gửi 1 email thật qua Brevo. &
-BA không còn tham gia từ 12/11 (AR9); CR-05 làm kế hoạch T3--T6 không còn khả thi (cần $\approx$ 71 giờ/tuần so với năng lực $\approx$ 66); tái cấu trúc là việc ngoài kế hoạch. &
+BA không còn tham gia từ 12/11 (AR9); CR-05 làm kế hoạch T3--T6 không còn khả thi (cần khoảng 71 giờ/tuần trong khi năng lực khoảng 66 giờ/tuần); tái cấu trúc là việc ngoài kế hoạch. &
 Phân tích CR-05, chọn PA3 (fast-tracking, thu gọn nghiệm thu); chia lại việc của BA cho PM, FE, QA (QA nhận thêm trang quét QR của FE); gộp A07.1--A07.3 vào một đợt.\\
 \textbf{T4}\newline 16--22/11\newline KH: 60,2h\newline TT: 65,0h &
 A07.3 email; A08 kiểm thử I2 (CP2); A09.1, A09.2 điểm danh; A10.1 báo cáo; A15.1; A19.1. &
-Backend I3 18/11 (\texttt{1b99579}), 43 test đạt; frontend I2 merge 18/11 (PR \#3); trang điểm danh Organizer 18--19/11; báo cáo và CSV 22/11 (\texttt{98f6024}). Chức năng I2 hoàn thành và được merge vào nhánh tính năng I2 ngày 18/11 (PR \#3), sớm 1 ngày so với mốc CP2 (19/11); nhánh chính vẫn ở I1 đến 25/11. &
+Frontend I2 được merge vào nhánh tính năng I2 ngày 18/11 (PR \#3), sớm 1 ngày so với CP2. Backend I3 xong ngày 18/11 (\texttt{1b99579}), 43 test đạt; trang điểm danh của Người tổ chức 18--19/11; báo cáo và CSV 22/11 (\texttt{98f6024}). Nhánh chính vẫn chỉ có I1 đến 25/11. &
 I2/I3 nằm trên nhánh tính năng, nhánh chính vẫn ở I1; test email phụ thuộc thời gian chạy (flaky). &
 Chốt giờ mở QR và bước xác nhận 18/11; sửa test harness email, không sửa logic.\\
 \textbf{T5}\newline 23--29/11\newline KH: 53,4h\newline TT: 35,5h\newline (đến 27/11) &
 Hoàn tất A09.1, A10.2; A11 tích hợp, triển khai (CP3); A12.1 integration test; A12.2 đo chỉ tiêu; A14.1 User Guide; RA05. &
 Trang quét QR 23/11 (\texttt{26efcbb}); rà soát toàn hệ thống và merge vào nhánh chính 25/11 (\texttt{727f379}); deploy Vercel/Render/Neon 25/11; kiểm tra cloud 27/11: health 200. Thực hiện các biện pháp PA3 của CR-05. A12.1 đang thực hiện. &
-Đổi nền tảng so với Lightsail; Maven 429 khi build; request đầu sau khi backend ngủ mất $\approx$ 50 giây; không còn buffer lịch (CR-05). &
-Lập CR-04; dùng mirror Maven + retry; làm nóng backend trước demo (NR1). Theo PA3 của CR-05: chạy song song A12 và báo cáo, thực hiện các hoạt động T6 trong 27--29/11.\\
+Đổi nền tảng so với Lightsail; Maven 429 khi build; request đầu tiên sau khi backend ngủ mất khoảng 50 giây; không còn buffer lịch (CR-05). &
+Lập CR-04; dùng mirror Maven và bật thử lại; làm nóng backend trước demo (NR1). Theo PA3 của CR-05: chạy song song A12 và báo cáo, thực hiện các hoạt động T6 trong 27--29/11.\\
 \textbf{T6}\newline 30/11--06/12\newline KH: 29,4h\newline (dồn vào T5 theo CR-05) &
 A12.2, A15.2, A16, A18.2, A19.2, BL2; demo A17 (03/12); nộp báo cáo 06/12. &
-Các hoạt động T6 được thực hiện trong 27--29/11 theo kế hoạch CR-05 (Bảng \ref{tab:t3-cr05-plan}); 26,5 giờ (A12.1 không thuộc T6: đã thu gọn còn 3,5 giờ và tính trong T5). &
+Các hoạt động T6 được thực hiện trong 27--29/11 theo kế hoạch CR-05 (Bảng \ref{tab:t3-cr05-plan}); tổng 26,5 giờ. A12.1 không thuộc T6, đã được thu gọn còn 3,5 giờ và tính vào T5. &
 Không còn buffer; review của khách hàng chưa thực hiện (NR7). &
 Demo trình bày change log để khách hàng quyết định trực tiếp các CR.\\
 \midrule
@@ -72,4 +72,4 @@ Demo trình bày change log để khách hàng quyết định trực tiếp cá
 \caption{Giờ công kế hoạch và thực tế theo tuần (T5 tính đến 27/11)}\label{fig:t3-weekly-hours}
 \end{figure}
 
-T2 vượt kế hoạch nhiều nhất do môi trường trễ và giao diện I1 phải làm lại; T3 và T4 vượt do làm gộp I2 và tái cấu trúc backend sau CR-05; T5 thấp vì các hoạt động nghiệm thu được thu gọn.
+T2 vượt kế hoạch nhiều nhất do môi trường trễ và giao diện I1 phải làm lại. T3 vượt do tái cấu trúc backend và làm gộp I2 sau CR-05. T4 vượt do I3 được bắt đầu sớm theo PA3 và có thêm bước xác nhận QR (CR-07). T5 thấp vì các hoạt động nghiệm thu được thu gọn và số liệu chỉ tính đến 27/11.

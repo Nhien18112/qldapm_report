@@ -21,7 +21,7 @@ O2 & FR-23 (CSV) & A10.2 & PM $\to$ BE; BA $\to$ FE & AR8, CR-02 & BOM, chống 
 O3 & NFR-02, NFR-03 (toàn vẹn, chống ghi đè) & A07.1, A05.2 & BE & AR1 & Rollback khi lỗi outbox; version conflict; M4 (một phần) & CP2\\
 O3 & FR-19, FR-20, NFR-06 (QR) & A09.1, RA04, CR-07 & BE; FE $\to$ QA & AR5 & Preview không ghi; lỗi thông tin xác nhận đã cũ; guard hết hạn & CP3\\
 O4 & FR-11 (tìm, xem sự kiện) & A05.2 & PM; FE & AR7 & Regression I1 (API tra cứu, chỉ hiện sự kiện PUBLISHED); TC-BRW-API-08 lọc thời gian chưa làm & CP1\\
-O4 & FR-16 (email) & A07.3, RA03 & PM $\to$ BE & AR4 & 3 loại thư; retry 503; dừng 400; 1 thư thật & CP2\\
+O4 & FR-16 (email) & A07.3, RA03 & PM $\to$ BE & AR4 & 3 loại email; retry 503; dừng 400; 1 email thật & CP2\\
 O4 & FR-17 (sự kiện của tôi) & A07.1, A08 & FE & AR7 & Test UI I2; M5 chưa đo & CP2\\
 O1--O4 & FR-01..07, NFR-04, NFR-05 (tài khoản, RBAC) & A05.1 & BE; BA $\to$ FE & AR2 & UC01-TC01/02, RBAC-TC01, CSRF, ADM-06/07 & CP1\\
 O1--O4 & NFR-12 (triển khai) & A03, A11, RA02 $\to$ CR-04 & BE & AR3, NR1, NR3 & Smoke local 03/11; cloud health 200 (27/11) & CP3\\

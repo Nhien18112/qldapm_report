@@ -3,6 +3,8 @@
 
 \subsubsection{Tác nhân}
 
+Hệ thống có ba vai trò người dùng và một hệ thống ngoài là dịch vụ email (Bảng \ref{tab:t3-actors}).
+
 \begin{table}[H]
 \centering\small
 \caption{Tác nhân của hệ thống}\label{tab:t3-actors}
@@ -13,7 +15,7 @@ Người dùng & Tác nhân khái quát của ba vai trò bên dưới; chỉ d�
 Sinh viên & Tự tạo tài khoản; tìm, xem, đăng ký, hủy sự kiện; theo dõi sự kiện của mình; quét QR để điểm danh cho chính mình.\\
 Người tổ chức & Do Quản trị viên cấp tài khoản; tạo, sửa, công bố sự kiện của mình; xem danh sách đăng ký; mở phiên QR; ghi/sửa điểm danh thủ công; xem báo cáo và xuất CSV.\\
 Quản trị viên & Tra cứu tài khoản; cấp tài khoản Người tổ chức; khóa/mở khóa tài khoản. Không có quyền nghiệp vụ của Sinh viên hay Người tổ chức.\\
-Dịch vụ email (Brevo) & Hệ thống ngoài nhận yêu cầu gửi thư ở UC-06, UC-09 và UC-13.\\
+Dịch vụ email (Brevo) & Hệ thống ngoài nhận yêu cầu gửi email ở UC-06, UC-09 và UC-13.\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -145,16 +147,16 @@ Các sơ đồ dưới đây chia theo vai trò để dễ đọc. Đường li�
 \caption{Use case của Quản trị viên}\label{fig:t3-uc-admin}
 \end{figure}
 
-UC-09 không có tác nhân khởi tạo trực tiếp: đây là hành vi tự động trong biên hệ thống, mở rộng có điều kiện của UC-08 (hủy làm trống chỗ) và UC-13 (tăng sức chứa). Ngoài ra, trước khi nhận một đăng ký mới ở UC-06, hệ thống cũng chạy bước đôn để người chờ cũ không bị người đến sau vượt lên.
+UC-09 không có tác nhân nào khởi động trực tiếp. Hệ thống tự chạy UC-09 khi có người hủy làm trống chỗ (UC-08), khi Người tổ chức tăng sức chứa (UC-13) và trước khi nhận một đăng ký mới (UC-06), để người đang chờ không bị người đến sau vượt lên.
 
 \subsubsection{Đặc tả use case}
 
-Mỗi use case được đặc tả theo mẫu thống nhất. Các mã lỗi trong luồng ngoại lệ là mã thực tế API trả về, giúp đối chiếu trực tiếp với test case.
+Mỗi use case được đặc tả theo cùng một mẫu. Mã lỗi trong luồng ngoại lệ là mã API thực sự trả về, trùng với mã dùng trong test case.
 
 \newenvironment{ucspec}[2]{%
   \begingroup\small\renewcommand{\arraystretch}{1.12}%
   \begin{longtable}{@{}>{\bfseries\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.77\linewidth}@{}}
-  \caption{Đặc tả #1 -- #2}\\
+  \caption{Đặc tả #1: #2}\\
   \toprule
   Use Case ID & #1\\
   Use Case Name & #2\\\midrule
@@ -173,9 +175,9 @@ Primary Actor & Sinh viên (chưa có tài khoản).\\
 Secondary Actor & Không có.\\
 Pre-condition & Chưa đăng nhập.\\
 Post-condition & Thành công: tài khoản vai trò Sinh viên được tạo. Thất bại: không tạo dữ liệu nào.\\
-Normal flow & 1.~Sinh viên mở biểu mẫu đăng ký.\newline 2.~Nhập họ tên, MSSV, email, khoa (12 khoa/chương trình), năm học, mật khẩu ($\ge$ 8 ký tự).\newline 3.~Hệ thống chuẩn hóa email (chữ thường) và MSSV (chữ hoa), kiểm tra định dạng và tính duy nhất.\newline 4.~Hệ thống lưu tài khoản với mật khẩu băm BCrypt, vai trò luôn là Sinh viên.\newline 5.~Hệ thống báo thành công và chuyển đến đăng nhập.\\
+Normal flow & 1.~Sinh viên mở biểu mẫu đăng ký.\newline 2.~Nhập họ tên, MSSV, email, khoa (11 khoa), năm học từ 1 đến 4, mật khẩu ($\ge$ 8 ký tự).\newline 3.~Hệ thống chuẩn hóa email (chữ thường) và MSSV (chữ hoa), kiểm tra định dạng và tính duy nhất.\newline 4.~Hệ thống lưu tài khoản với mật khẩu băm BCrypt, vai trò luôn là Sinh viên.\newline 5.~Hệ thống báo thành công và chuyển đến đăng nhập.\\
 Alternative flow & 3a.~Thiếu hoặc sai dữ liệu: 400, báo lỗi tại trường tương ứng.\newline 3b.~Email hoặc MSSV đã tồn tại: lỗi email hoặc MSSV đã tồn tại (409), gợi ý đăng nhập.\newline 3c.~Payload chứa vai trò: bị bỏ qua, vẫn tạo Sinh viên.\\
-Exception flow & 4a.~Lỗi lưu: rollback toàn bộ, 503.\newline 2a.~Gửi quá nhiều lần: lỗi vượt số lần thử (429), kèm thời gian chờ.\\
+Exception flow & 2a.~Gửi quá nhiều lần: lỗi vượt số lần thử (429), kèm thời gian chờ.\newline 4a.~Lỗi lưu: rollback toàn bộ, 503.\\
 \end{ucspec}
 
 % ---------------------------------------------------------------- UC-02
@@ -213,7 +215,7 @@ Secondary Actor & Không có.\\
 Pre-condition & Đã đăng nhập.\\
 Post-condition & Hiển thị danh sách; không thay đổi dữ liệu.\\
 Normal flow & 1.~Người dùng mở danh sách.\newline 2.~Hệ thống trả các sự kiện \textit{Đã công bố}, sắp theo giờ bắt đầu, 10 sự kiện/trang.\newline 3.~Người dùng nhập từ khóa (tối đa 100 ký tự).\newline 4.~Hệ thống tìm theo tên, không phân biệt hoa thường.\\
-Alternative flow & 4a.~Không có kết quả: danh sách rỗng.\newline 2a.~Sự kiện nháp không bao giờ xuất hiện.\\
+Alternative flow & 2a.~Sự kiện nháp không bao giờ xuất hiện.\newline 4a.~Không có kết quả: danh sách rỗng.\\
 Exception flow & 4b.~Tham số sai: 400. Lỗi tải: báo lỗi và cho tải lại.\\
 \end{ucspec}
 
@@ -238,8 +240,8 @@ Primary Actor & Sinh viên.\\
 Secondary Actor & Dịch vụ email.\\
 Pre-condition & Đã đăng nhập; sự kiện đã công bố; giờ mở $\le$ hiện tại $<$ giờ đóng và trước giờ bắt đầu.\\
 Post-condition & Có chỗ: \textit{Đã đăng ký} và yêu cầu email xác nhận được ghi vào outbox. Hết chỗ: tiếp tục UC-07.\\
-Normal flow & 1.~Sinh viên bấm đăng ký (định danh lấy từ phiên).\newline 2.~Hệ thống khóa sự kiện, kiểm tra khung giờ và điều kiện khoa AND năm.\newline 3.~Hệ thống đôn người chờ hợp lệ trước (UC-09) rồi kiểm tra chỗ trống.\newline 4.~Hệ thống lưu \textit{Đã đăng ký}, lịch sử và yêu cầu email trong cùng transaction (201).\newline 5.~Sau commit, email xác nhận đăng ký được gửi.\\
-Alternative flow & 1a.~Đã \textit{Đã đăng ký}/\textit{Đang chờ}: trả trạng thái hiện có (200), không tạo thêm.\newline 1b.~Đã hủy trước đó: dùng lại dòng đăng ký cũ, tăng version, reset điểm danh về \textit{Chưa ghi nhận} và lưu snapshot cũ.\newline 3a.~Hết chỗ: chuyển sang UC-07.\\
+Normal flow & 1.~Sinh viên bấm đăng ký (định danh lấy từ phiên).\newline 2.~Hệ thống khóa sự kiện, kiểm tra khung giờ và điều kiện khoa và năm học.\newline 3.~Hệ thống đôn người chờ hợp lệ trước (UC-09) rồi kiểm tra chỗ trống.\newline 4.~Hệ thống lưu \textit{Đã đăng ký}, lịch sử và yêu cầu email trong cùng transaction (201).\newline 5.~Sau commit, email xác nhận đăng ký được gửi.\\
+Alternative flow & 1a.~Đang ở trạng thái \textit{Đã đăng ký} hoặc \textit{Đang chờ}: trả trạng thái hiện có (200), không tạo thêm.\newline 1b.~Đã hủy trước đó: dùng lại dòng đăng ký cũ, tăng version, reset điểm danh về \textit{Chưa ghi nhận} và lưu lại kết quả điểm danh cũ.\newline 3a.~Hết chỗ: chuyển sang UC-07.\\
 Exception flow & 2a.~Không đủ điều kiện: lỗi không thuộc đối tượng tham gia (403).\newline 2b.~Ngoài khung giờ: lỗi ngoài thời gian đăng ký (409).\newline 4a.~Lỗi ghi: rollback toàn bộ, 503.\newline 5a.~Email lỗi: đăng ký vẫn giữ; outbox thử lại tối đa 5 lần.\\
 \end{ucspec}
 
@@ -250,10 +252,10 @@ Trigger & Sinh viên bấm ``Tham gia danh sách chờ'' (nút hiển thị khi 
 Primary Actor & Sinh viên.\\
 Secondary Actor & Không có.\\
 Pre-condition & Như UC-06; số chỗ còn lại bằng 0.\\
-Post-condition & Sinh viên ở trạng thái \textit{Đang chờ}, có thời điểm chờ để xếp FIFO.\\
+Post-condition & Sinh viên ở trạng thái \textit{Đang chờ}, có thời điểm chờ để xếp FIFO. Hệ thống không gửi email khi sinh viên vào danh sách chờ.\\
 Normal flow & 1.~Giao diện báo sự kiện đã đủ chỗ và đổi nhãn nút.\newline 2.~Sinh viên bấm nút (đồng ý vào danh sách chờ).\newline 3.~Hệ thống lưu \textit{Đang chờ} với thời điểm vào hàng chờ.\newline 4.~Hệ thống báo vị trí hiện tại trong danh sách chờ.\\
 Alternative flow & 2a.~Chỗ vừa trống khi bấm: hệ thống xếp \textit{Đã đăng ký} theo UC-06.\newline 2b.~Chỗ vừa hết khi bấm ``Đăng ký tham gia'': hệ thống đưa vào danh sách chờ và báo vị trí.\\
-Exception flow & 3a.~Lỗi ghi: rollback, không cấp vị trí chờ.\newline Không gửi email khi vào danh sách chờ.\\
+Exception flow & 3a.~Lỗi ghi: rollback, không cấp vị trí chờ.\\
 \end{ucspec}
 
 % ---------------------------------------------------------------- UC-08
@@ -302,9 +304,9 @@ Trigger & Sinh viên chọn ``Quét QR''.\\
 Primary Actor & Sinh viên.\\
 Secondary Actor & Người tổ chức (đang hiển thị QR, UC-16).\\
 Pre-condition & Đã đăng nhập; \textit{Đã đăng ký}; phiên QR còn hiệu lực; thiết bị có camera và truy cập qua HTTPS.\\
-Post-condition & Có mặt (\textit{Có mặt}) được lưu với thời gian, phương thức QR và lịch sử.\\
+Post-condition & Kết quả \textit{Có mặt} được lưu kèm thời gian, phương thức QR và lịch sử.\\
 Normal flow & 1.~Sinh viên cấp quyền camera và quét mã.\newline 2.~Hệ thống gọi API preview (chỉ đọc) và hiển thị tên, địa điểm, thời gian sự kiện.\newline 3.~Sinh viên bấm ``Xác nhận''.\newline 4.~Hệ thống kiểm tra lại phiên, token và version của sự kiện, đăng ký, điểm danh.\newline 5.~Hệ thống lưu \textit{Có mặt} và báo thành công.\\
-Alternative flow & 2a.~Đã có mặt: hiển thị kết quả cũ, không ghi lặp.\newline 1a.~Không cấp camera: hướng dẫn cấp quyền hoặc nhờ Người tổ chức ghi thủ công (UC-17).\\
+Alternative flow & 1a.~Không cấp camera: hướng dẫn cấp quyền hoặc nhờ Người tổ chức ghi thủ công (UC-17).\newline 2a.~Đã có mặt: hiển thị kết quả cũ, không ghi lặp.\\
 Exception flow & 4a.~Phiên đóng, hết hạn hoặc mã sai: lỗi phiên QR không hợp lệ (409).\newline 4b.~Không phải \textit{Đã đăng ký}: lỗi chưa đăng ký chính thức (409).\newline 4c.~Dữ liệu đổi sau preview: lỗi thông tin xác nhận đã cũ (409), phải xem lại và xác nhận mới.\newline 4d.~Ngoài khung điểm danh: lỗi ngoài khung điểm danh (409).\\
 \end{ucspec}
 
@@ -316,9 +318,9 @@ Primary Actor & Người tổ chức.\\
 Secondary Actor & Không có.\\
 Pre-condition & Đăng nhập vai trò Người tổ chức; đã đổi mật khẩu tạm.\\
 Post-condition & Sự kiện \textit{Nháp} thuộc người tạo (lấy từ phiên); chưa hiển thị với người khác.\\
-Normal flow & 1.~Nhập tên ($\le$ 250 ký tự), mô tả ($\le$ 20.000 ký tự), địa điểm, đơn vị tổ chức.\newline 2.~Nhập 4 mốc: mở đăng ký $<$ đóng đăng ký $\le$ bắt đầu $<$ kết thúc (giờ UTC+07:00).\newline 3.~Nhập sức chứa nguyên dương; chọn nhiều khoa và nhiều năm học (bỏ trống = tất cả).\newline 4.~Hệ thống kiểm tra và lưu nháp (201).\\
-Alternative flow & 4a.~Sai dữ liệu hoặc thứ tự thời gian: 400 kèm lỗi từng trường, giữ nội dung đã nhập.\newline 1a.~Rời trang khi chưa lưu: cảnh báo mất dữ liệu.\\
-Exception flow & 4b.~Lỗi lưu: không tạo sự kiện hoặc giới hạn đối tượng dở dang.\\
+Normal flow & 1.~Nhập tên ($\le$ 250 ký tự), mô tả ($\le$ 20.000 ký tự), địa điểm, đơn vị tổ chức.\newline 2.~Nhập 4 mốc không ở quá khứ: mở đăng ký $<$ đóng đăng ký $\le$ bắt đầu $<$ kết thúc (giờ UTC+07:00).\newline 3.~Nhập sức chứa nguyên dương; chọn nhiều khoa và nhiều năm học (bỏ trống = tất cả).\newline 4.~Hệ thống kiểm tra và lưu nháp (201).\\
+Alternative flow & 1a.~Rời trang khi chưa lưu: cảnh báo mất dữ liệu.\newline 4a.~Sai dữ liệu hoặc thứ tự thời gian: 400 kèm lỗi từng trường, giữ nội dung đã nhập.\newline 4b.~Mốc thời gian ở quá khứ: 400. Riêng giờ mở đăng ký của bản nháp đã qua thì hệ thống lấy thời điểm hiện tại.\\
+Exception flow & 4c.~Lỗi lưu: không tạo sự kiện hoặc giới hạn đối tượng dở dang.\\
 \end{ucspec}
 
 % ---------------------------------------------------------------- UC-13
@@ -331,7 +333,7 @@ Pre-condition & Sự kiện thuộc người tổ chức hiện tại.\\
 Post-condition & Thay đổi được lưu; tăng version; thông báo được tạo nếu là thay đổi quan trọng.\\
 Normal flow & 1.~Hệ thống tải dữ liệu và version hiện tại.\newline 2.~Người tổ chức sửa và gửi lưu kèm version.\newline 3.~Hệ thống khóa sự kiện, kiểm tra dữ liệu và ảnh hưởng đến đăng ký.\newline 4.~Hệ thống lưu thay đổi.\newline 5.~Nếu tăng sức chứa và có người chờ: chạy UC-09.\newline 6.~Nếu đổi địa điểm hoặc một trong 4 mốc thời gian: tạo email thông báo thay đổi cho người \textit{Đã đăng ký} và \textit{Đang chờ}.\\
 Alternative flow & 6a.~Chỉ sửa tên, mô tả hoặc sức chứa: không gửi email thay đổi.\\
-Exception flow & 3a.~Giảm sức chứa dưới số đã đăng ký: lỗi sức chứa nhỏ hơn số đã đăng ký (409).\newline 3b.~Đổi khoa/năm khi đã có người đăng ký: lỗi đổi đối tượng khi đã có người đăng ký (409).\newline 3c.~Version cũ: lỗi xung đột phiên bản (409), không ghi đè.\newline 1a.~Sự kiện của người khác: 404.\\
+Exception flow & 1a.~Sự kiện của người khác: 404.\newline 3a.~Giảm sức chứa dưới số đã đăng ký: lỗi sức chứa nhỏ hơn số đã đăng ký (409).\newline 3b.~Đổi khoa/năm khi đã có người đăng ký: lỗi đổi đối tượng khi đã có người đăng ký (409).\newline 3c.~Version cũ: lỗi xung đột phiên bản (409), không ghi đè.\\
 \end{ucspec}
 
 % ---------------------------------------------------------------- UC-14
@@ -344,7 +346,7 @@ Pre-condition & Sự kiện \textit{Nháp} hợp lệ.\\
 Post-condition & Sự kiện \textit{Đã công bố}, xuất hiện ở UC-04; đăng ký chỉ mở theo lịch đã đặt.\\
 Normal flow & 1.~Giao diện hiện bước xác nhận.\newline 2.~Người tổ chức xác nhận; client gửi version.\newline 3.~Hệ thống kiểm tra nội dung đã lưu và chuyển \textit{Đã công bố}.\\
 Alternative flow & 2a.~Hủy: giữ nháp.\newline 3a.~Đã công bố và version khớp: trả hiện trạng, không đổi gì.\\
-Exception flow & 3b.~Version cũ: 409. 3c.~Không phải chủ sự kiện: 404.\\
+Exception flow & 3b.~Version cũ: 409.\newline 3c.~Không phải chủ sự kiện: 404.\\
 \end{ucspec}
 
 % ---------------------------------------------------------------- UC-15
@@ -380,9 +382,9 @@ Trigger & Người tổ chức chọn ``Ghi có mặt'' cho một sinh viên.\\
 Primary Actor & Người tổ chức (chủ sự kiện).\\
 Secondary Actor & Sinh viên được xác minh.\\
 Pre-condition & Sinh viên \textit{Đã đăng ký}; từ 30 phút trước giờ bắt đầu trở đi (được ghi cả sau giờ kết thúc).\\
-Post-condition & Kết quả \textit{Có mặt}, phương thức thủ công, người ghi, lý do và snapshot trước/sau được lưu.\\
+Post-condition & Kết quả \textit{Có mặt}, phương thức thủ công, người ghi, lý do và giá trị trước/sau được lưu.\\
 Normal flow & 1.~Người tổ chức mở trang điểm danh, tìm sinh viên.\newline 2.~Chọn \textit{Có mặt}, nhập lý do ($\le$ 500 ký tự).\newline 3.~Client gửi version điểm danh (0 nếu chưa có) và version đăng ký.\newline 4.~Hệ thống lưu kết quả và lịch sử trong cùng transaction.\\
-Alternative flow & 4a.~Kết quả đã giống hiện trạng: trả hiện trạng, không thêm lịch sử.\newline 1a.~Mất mạng tại sự kiện: ghi tạm ngoài hệ thống, nhập lại khi có mạng kèm lý do.\\
+Alternative flow & 1a.~Mất mạng tại sự kiện: ghi tạm ngoài hệ thống, nhập lại khi có mạng kèm lý do.\newline 4a.~Kết quả đã giống hiện trạng: trả hiện trạng, không thêm lịch sử.\\
 Exception flow & 4b.~Quá sớm: lỗi chưa tới giờ điểm danh (409).\newline 4c.~Version cũ: lỗi xung đột phiên bản (409).\newline 4d.~Không phải \textit{Đã đăng ký}: lỗi chưa đăng ký chính thức (409).\\
 \end{ucspec}
 
@@ -396,7 +398,7 @@ Pre-condition & Như UC-17; đã có bản ghi điểm danh.\\
 Post-condition & Kết quả mới (\textit{Có mặt} hoặc \textit{Chưa ghi nhận}) được lưu; báo cáo dùng kết quả mới ở lần đọc sau.\\
 Normal flow & 1.~Người tổ chức xem lịch sử thay đổi của sinh viên.\newline 2.~Chọn kết quả mới và nhập lý do.\newline 3.~Hệ thống kiểm tra hai version và lưu cùng lịch sử (người sửa, thời điểm, trước/sau).\\
 Alternative flow & 2a.~Không đổi giá trị: không ghi lịch sử.\\
-Exception flow & 3a.~Bản ghi vừa bị sửa hoặc sinh viên vừa hủy/đăng ký lại: 409, phải tải lại.\newline 1a.~Sinh viên hoặc Admin gọi API: 403.\\
+Exception flow & 1a.~Sinh viên hoặc Quản trị viên gọi API: 403.\newline 3a.~Bản ghi vừa bị sửa hoặc sinh viên vừa hủy/đăng ký lại: 409, phải tải lại.\\
 \end{ucspec}
 
 % ---------------------------------------------------------------- UC-19
@@ -408,7 +410,7 @@ Secondary Actor & Không có.\\
 Pre-condition & Sự kiện đã công bố.\\
 Post-condition & Hiển thị số liệu và danh sách chi tiết tại cùng một thời điểm đọc.\\
 Normal flow & 1.~Hệ thống đếm đăng ký, chờ, hủy, có mặt, chưa ghi nhận.\newline 2.~Tính tỷ lệ = có mặt / \textit{Đã đăng ký} $\times$ 100\%, làm tròn 1 chữ số.\newline 3.~Sau giờ kết thúc: vắng = \textit{Đã đăng ký} chưa có mặt.\newline 4.~Hiển thị tổng quan và danh sách chi tiết có phân trang.\\
-Alternative flow & 3a.~Chưa kết thúc: số vắng để trống, ghi rõ là số liệu tạm.\newline 2a.~Không có ai đăng ký: tỷ lệ ``Không áp dụng''.\newline 1a.~Người đã hủy hoặc đang chờ không tính vào mẫu số dù có kết quả cũ.\\
+Alternative flow & 1a.~Người đã hủy hoặc đang chờ không tính vào mẫu số dù có kết quả cũ.\newline 2a.~Không có ai đăng ký: tỷ lệ ``Không áp dụng''.\newline 3a.~Chưa kết thúc: số vắng để trống, ghi rõ là số liệu tạm.\\
 Exception flow & 1b.~Không phải chủ sự kiện: 404. Lỗi truy vấn: không hiển thị số liệu một phần.\\
 \end{ucspec}
 
@@ -420,8 +422,8 @@ Primary Actor & Người tổ chức (chủ sự kiện).\\
 Secondary Actor & Không có.\\
 Pre-condition & Đang xem UC-19.\\
 Post-condition & Tệp CSV được tải về; dữ liệu gốc không đổi.\\
-Normal flow & 1.~Người tổ chức chọn phạm vi (mặc định chỉ \textit{Đã đăng ký}, hoặc tất cả trạng thái).\newline 2.~Hệ thống đọc dữ liệu trong một snapshot.\newline 3.~Hệ thống tạo CSV UTF-8 có BOM, giờ UTC+07:00, tổng quan lặp trên từng dòng chi tiết, chống công thức (ô bắt đầu bằng dấu bằng, dấu cộng, dấu trừ hoặc @).\newline 4.~Trình duyệt tải tệp.\\
-Alternative flow & 2a.~Không có người: tệp có một dòng tổng quan, tỷ lệ để trống.\\
+Normal flow & 1.~Người tổ chức chọn phạm vi (mặc định chỉ \textit{Đã đăng ký}, hoặc tất cả trạng thái).\newline 2.~Hệ thống đọc toàn bộ dữ liệu trong một transaction.\newline 3.~Hệ thống tạo CSV UTF-8 có BOM, gồm phần tổng quan của sự kiện và danh sách sinh viên, giờ UTC+07:00, chống công thức (ô bắt đầu bằng dấu bằng, dấu cộng, dấu trừ hoặc @).\newline 4.~Trình duyệt tải tệp.\\
+Alternative flow & 2a.~Không có người đăng ký: tệp chỉ có phần tổng quan, tỷ lệ ghi ``Không áp dụng''.\\
 Exception flow & 2b.~Vượt 10.000 dòng: lỗi dữ liệu xuất quá lớn (413), không cắt dữ liệu.\\
 \end{ucspec}
 
@@ -461,7 +463,7 @@ Pre-condition & Đã chọn tài khoản qua UC-21.\\
 Post-condition & Trạng thái mới được lưu kèm lịch sử; khi khóa, mọi phiên của tài khoản bị thu hồi. Dữ liệu đăng ký và điểm danh được giữ.\\
 Normal flow & 1.~Quản trị viên chọn thao tác và nhập lý do.\newline 2.~Hệ thống chạy preview, hiển thị trước/sau và tác động.\newline 3.~Quản trị viên xác nhận.\newline 4.~Hệ thống kiểm tra lại điều kiện và version, lưu trạng thái và thu hồi phiên.\\
 Alternative flow & 2a.~Trạng thái không đổi: không ghi lịch sử, không tăng version.\newline 3a.~Hủy: không gửi yêu cầu.\\
-Exception flow & 4a.~Tự khóa chính mình hoặc khóa Admin \textit{Hoạt động} cuối cùng: 409.\newline 4b.~Người tổ chức còn sự kiện nháp hoặc chưa kết thúc: lỗi Người tổ chức còn sự kiện đang phụ trách (409).\newline 4c.~Version cũ: lỗi xung đột phiên bản (409).\\
+Exception flow & 4a.~Tự khóa chính mình hoặc khóa Quản trị viên \textit{Hoạt động} cuối cùng: 409.\newline 4b.~Người tổ chức còn sự kiện nháp hoặc chưa kết thúc: lỗi Người tổ chức còn sự kiện đang phụ trách (409).\newline 4c.~Version cũ: lỗi xung đột phiên bản (409).\\
 \end{ucspec}
 
 % ---------------------------------------------------------------- UC-24
