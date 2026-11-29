@@ -1,20 +1,20 @@
 \subsection{Quản lý thay đổi: rút ngắn thời hạn dự án (CR-05)}
 \label{sec:t3-change}
 
-Rủi ro AR10 (Task 2.8) đã dự báo khả năng giảng viên công bố thay đổi trong giai đoạn thực hiện, với xác suất 60\% và $RE = 7{,}2$ giờ công. Rủi ro này \textbf{đã xảy ra} ngay tại buổi demo CP1. Mục này phân tích thay đổi theo quy trình kiểm soát thay đổi ở Task 1.5: tiếp nhận $\to$ phân tích tác động $\to$ so sánh phương án $\to$ quyết định $\to$ cập nhật baseline.
+Rủi ro AR10 (Task 2.8) đã dự báo khả năng giảng viên công bố thay đổi trong giai đoạn thực hiện, với xác suất 60\% và $RE = 7{,}2$ giờ công. Rủi ro này đã xảy ra ngay tại buổi demo CP1. Thay đổi được xử lý theo quy trình kiểm soát thay đổi ở Task 1.5: tiếp nhận, phân tích tác động, so sánh phương án, quyết định và cập nhật baseline.
 
 \subsubsection{Nội dung thay đổi}
 
 \begin{table}[H]
 \centering\small
 \caption{Yêu cầu thay đổi CR-05}\label{tab:t3-cr05}
-\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.24\linewidth}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 Mã & CR-05\\
-Ngày nhận / kênh & 09/11/2026 -- thông báo trực tiếp tại buổi demo Increment 1 (CP1).\\
+Ngày nhận / kênh & 09/11/2026, thông báo trực tiếp tại buổi demo Increment 1 (CP1).\\
 Người yêu cầu & Thầy Nguyễn Minh Tâm (Project Authority, đại diện khách hàng).\\
-Nội dung & Thời hạn hoàn thành dự án bị rút ngắn \textbf{1 tuần}: hạn nộp báo cáo cuối kỳ đổi từ 06/12/2026 thành 29/11/2026; demo và viva theo lịch của giảng viên.\\
-Phản hồi đi kèm & Khách hàng nhận xét \textbf{tiến độ của nhóm còn chậm} (Client Interaction Log, Tuần 3) và không yêu cầu thay đổi chức năng hay phạm vi.\\
+Nội dung & Thời hạn hoàn thành dự án bị rút ngắn 1 tuần: hạn nộp báo cáo cuối kỳ đổi từ 06/12/2026 thành 29/11/2026; demo và viva theo lịch của giảng viên.\\
+Phản hồi đi kèm & Khách hàng nhận xét tiến độ của nhóm còn chậm (Client Interaction Log, Tuần 3) và không yêu cầu thay đổi chức năng hay phạm vi.\\
 Loại thay đổi & Thay đổi ràng buộc lịch trình; không thay đổi phạm vi chức năng.\\
 Mức ưu tiên & Bắt buộc: do Project Authority ban hành, nhóm không có quyền từ chối hay thương lượng lùi hạn (Task 1.5).\\
 \bottomrule
@@ -23,12 +23,12 @@ Mức ưu tiên & Bắt buộc: do Project Authority ban hành, nhóm không có
 
 \subsubsubsection{Trạng thái dự án khi nhận thay đổi}
 
-Thay đổi đến khi dự án mới hoàn thành Increment 1 và \textbf{đang chậm so với baseline}: phần lớn khối lượng phát triển còn ở phía trước.
+Thay đổi đến khi dự án mới xong Increment 1 và đang chậm so với baseline. Phần lớn khối lượng phát triển vẫn còn ở phía trước.
 
 \begin{table}[H]
 \centering\small
 \caption{Trạng thái các nhóm hoạt động ngày 09/11/2026}\label{tab:t3-cr05-status}
-\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}p{.17\linewidth}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.32\linewidth}>{\RaggedRight\arraybackslash}p{.17\linewidth}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Nhóm hoạt động} & \textbf{Trạng thái} & \textbf{Ghi chú}\\\midrule
 Lập kế hoạch, thiết kế (G02--G04, A01, A02.1) & Hoàn thành & Baseline V1.0 đã duyệt.\\
@@ -45,27 +45,27 @@ Quỹ dự phòng & Còn nguyên & 63,4 giờ công; buffer lịch 04--06/12.\\
 \subsubsubsection{Phạm vi ảnh hưởng}
 
 \begin{itemize}
-    \item \textbf{Không đổi:} phạm vi chức năng (FR-01..23), tiêu chí chấm của đề bài, ngân sách giờ công đã duyệt, các mốc đã qua (CP0, CP1).
+    \item \textbf{Không đổi:} phạm vi chức năng (FR-01 đến FR-23), tiêu chí chấm của đề bài, ngân sách giờ công đã duyệt, các mốc đã qua (CP0, CP1).
     \item \textbf{Bị ảnh hưởng:} toàn bộ lịch I2, I3, tích hợp, nghiệm thu và đóng dự án; các mốc CP4--CP6; buffer lịch 04--06/12 (nằm sau hạn mới nên mất hoàn toàn); thời gian dành cho việc xin khách hàng review các thay đổi.
 \end{itemize}
 
 \subsubsection{Phân tích tác động}
 
-Theo Bảng \ref{tab:ledger}, khối lượng còn lại từ T3 đến T6 là 204,1 giờ công (61,1 + 60,2 + 53,4 + 29,4). Thời gian để làm khối lượng này giảm từ 27 ngày (10/11--06/12) xuống còn 20 ngày (10/11--29/11), tức giảm 26\%. Nếu giữ nguyên khối lượng, nhóm cần $\approx$ 71 giờ công mỗi tuần, trong khi năng lực trung bình của cả nhóm là $\approx$ 66 giờ/tuần (395 giờ trong 6 tuần, Mục 2.10). Kế hoạch cũ vì vậy không còn khả thi nếu không điều chỉnh.
+Theo Bảng \ref{tab:ledger}, khối lượng còn lại từ T3 đến T6 là 204,1 giờ công (61,1 + 60,2 + 53,4 + 29,4). Thời gian để làm khối lượng này giảm từ 27 ngày (10/11--06/12) xuống còn 20 ngày (10/11--29/11), tức giảm 26\%. Nếu giữ nguyên khối lượng, nhóm cần khoảng 71 giờ công mỗi tuần, trong khi năng lực trung bình của cả nhóm là khoảng 66 giờ/tuần (395 giờ trong 6 tuần, Mục 2.10). Kế hoạch cũ vì vậy không còn khả thi nếu không điều chỉnh.
 
 \begin{table}[H]
 \centering\small
 \caption{Tác động của CR-05}\label{tab:t3-cr05-impact}
-\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.18\linewidth}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Khía cạnh} & \textbf{Tác động}\\\midrule
 Yêu cầu / sản phẩm & Không thêm hay bớt FR. Các sản phẩm quản lý cuối kỳ (Quality Evidence, User Guide, Closure Plan, báo cáo) phải hoàn thành sớm hơn 1 tuần.\\
 Hoạt động & Chuỗi tuần tự I2 $\to$ I3 $\to$ A11 $\to$ A12 $\to$ đóng dự án không còn đủ thời gian nếu giữ nguyên thứ tự; một số hoạt động phải chạy song song.\\
-Công sức & 204,1 giờ trong 20 ngày: cần $\approx$ 71 giờ/tuần, vượt năng lực trung bình $\approx$ 66 giờ/tuần khoảng 8\%.\\
+Công sức & 204,1 giờ trong 20 ngày, tức cần khoảng 71 giờ/tuần, vượt năng lực trung bình khoảng 66 giờ/tuần khoảng 8\%.\\
 Nguồn lực & Các tuần T3--T5 vốn đã gần đủ tải sau khi san bằng nguồn lực (Mục 2.10); không thể chỉ tăng giờ làm.\\
 Rủi ro & Tăng xác suất AR1, AR5 (lỗi phát hiện muộn do làm nhanh); ít thời gian gửi khách hàng review các thay đổi (NR7).\\
 Lịch trình & Mất toàn bộ buffer 04--06/12. Đường găng vẫn đi qua I2 $\to$ I3 $\to$ A11 $\to$ A12 nhưng không còn dự trữ.\\
-Chi phí & Không tăng ngân sách; chi phí thay đổi theo khối lượng được giữ lại.\\
+Chi phí & Ngân sách không tăng; chi phí chỉ thay đổi theo khối lượng công việc thực tế.\\
 Chất lượng & Nguy cơ phải cắt bớt hoạt động kiểm thử và đo chỉ tiêu ở cuối dự án.\\
 \bottomrule
 \end{tabularx}
@@ -76,12 +76,12 @@ Chất lượng & Nguy cơ phải cắt bớt hoạt động kiểm thử và đ
 \begin{table}[H]
 \centering\small
 \caption{So sánh phương án xử lý CR-05}\label{tab:t3-cr05-options}
-\begin{tabularx}{\linewidth}{@{}p{.13\linewidth}XXp{.10\linewidth}@{}}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.13\linewidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{.10\linewidth}@{}}
 \toprule
 \textbf{Phương án} & \textbf{Mô tả} & \textbf{Ưu / nhược} & \textbf{Giờ công}\\\midrule
-PA1 \newline Crashing & Giữ nguyên mọi hoạt động và thứ tự; cả nhóm tăng giờ làm. & Đủ phạm vi và hồ sơ; nhưng vượt năng lực $\approx$ 8\% trong 3 tuần liên tục, ảnh hưởng lịch học, nguy cơ sai sót. & 204,1\\
-PA2 \newline Cắt chức năng & Bỏ điểm danh QR (A09.1, RA04), chỉ giữ điểm danh thủ công. & Giảm $\approx$ 14 giờ; nhưng mất phương thức điểm danh chính mà khách hàng yêu cầu, ảnh hưởng O1, O3. & 190,1\\
-PA3 \newline Fast-tracking + thu gọn nghiệm thu & Giữ toàn bộ chức năng. Làm gộp và song song các hoạt động phát triển; đưa giai đoạn đóng dự án lên chạy song song với kiểm thử nghiệm thu; thu gọn các hoạt động nghiệm thu không bắt buộc. & Giữ phạm vi; rút ngắn thời gian mà không vượt năng lực. Đổi lại: rủi ro phối hợp cao hơn và phạm vi bằng chứng nghiệm thu giảm. & 192,6\\
+PA1 \newline Crashing & Giữ nguyên mọi hoạt động và thứ tự; cả nhóm tăng giờ làm. & Giữ đủ phạm vi và hồ sơ. Đổi lại, nhóm phải vượt năng lực khoảng 8\% trong 3 tuần liên tục, ảnh hưởng lịch học và dễ sai sót. & 204,1\\
+PA2 \newline Cắt chức năng & Bỏ điểm danh QR (A09.1, RA04), chỉ giữ điểm danh thủ công. & Giảm khoảng 14 giờ. Đổi lại, hệ thống mất phương thức điểm danh chính mà khách hàng yêu cầu, ảnh hưởng O1 và O3. & 190,1\\
+PA3 \newline Fast-tracking và thu gọn nghiệm thu & Giữ toàn bộ chức năng. Làm gộp và song song các hoạt động phát triển; đưa giai đoạn đóng dự án lên chạy song song với kiểm thử nghiệm thu; thu gọn các hoạt động nghiệm thu không bắt buộc. & Giữ phạm vi và rút ngắn thời gian mà không vượt năng lực. Đổi lại, rủi ro phối hợp cao hơn và bằng chứng nghiệm thu ít hơn. & 192,6\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -92,7 +92,7 @@ PA3 \newline Fast-tracking + thu gọn nghiệm thu & Giữ toàn bộ chức n�
 
 \begin{enumerate}
     \item \textbf{Làm gộp I2:} thực hiện A07.1, A07.2, A07.3 trong cùng một đợt, vì đăng ký, đôn chờ và email dùng chung một transaction.
-    \item \textbf{Chạy song song I2 và I3:} backend I3 bắt đầu ngay khi backend I2 xong, song song với giao diện I2, thay vì chờ CP2.
+    \item \textbf{Chạy song song I2 và I3:} backend I3 bắt đầu ngay khi backend I2 xong, song song với giao diện I2, không chờ đến CP2.
     \item \textbf{Giữ mốc tích hợp:} A11 giữ 24--25/11 để còn thời gian xử lý sự cố triển khai.
     \item \textbf{Đưa giai đoạn đóng dự án lên sớm:} các hoạt động T6 được thực hiện trong 27--29/11, song song với A12.
     \item \textbf{Thu gọn nghiệm thu} theo Bảng \ref{tab:t3-cr05-plan}.
@@ -101,7 +101,7 @@ PA3 \newline Fast-tracking + thu gọn nghiệm thu & Giữ toàn bộ chức n�
 \begin{table}[H]
 \centering\small
 \caption{Thu gọn các hoạt động nghiệm thu và đóng dự án}\label{tab:t3-cr05-plan}
-\begin{tabularx}{\linewidth}{@{}p{.13\linewidth}Xp{.10\linewidth}p{.12\linewidth}@{}}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.13\linewidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{.10\linewidth}>{\RaggedRight\arraybackslash}p{.12\linewidth}@{}}
 \toprule
 \textbf{Hoạt động} & \textbf{Điều chỉnh} & \textbf{Giờ V1.0} & \textbf{Giờ V2.0}\\\midrule
 A12.1 & Chạy song song với viết báo cáo. & 14,0 & 14,0\\
@@ -115,12 +115,12 @@ A17, A19.2 & Demo và viva theo lịch giảng viên; trình bày các CR tại 
 \end{tabularx}
 \end{table}
 
-Phần chênh lệch 11,5 giờ là công sức \textbf{không thực hiện}, không phải công sức tiết kiệm được nhờ làm nhanh. Nó tương ứng với các bằng chứng nghiệm thu bị cắt giảm và được báo cáo là hạn chế ở Task 4. Ngoài ra, khi thực hiện, A12.1 chỉ dùng 3,5 giờ (kiểm tra cloud và quét QR bằng điện thoại thật) thay vì 14,0 giờ theo V2.0; 10,5 giờ integration test end-to-end còn lại cũng không thực hiện. Phần cắt này nằm ngoài PA3 và được tính vào dự báo cuối kỳ ở Mục \ref{sec:t4-compare}.
+Phần chênh lệch 11,5 giờ là công sức không được thực hiện, không phải công sức tiết kiệm nhờ làm nhanh. Phần này tương ứng với các bằng chứng nghiệm thu bị cắt giảm, được báo cáo là hạn chế ở Task 4. Khi thực hiện, A12.1 chỉ dùng 3,5 giờ cho kiểm tra cloud và quét QR bằng điện thoại thật, so với 14,0 giờ theo V2.0. 10,5 giờ integration test end-to-end còn lại cũng không được thực hiện. Phần cắt này nằm ngoài PA3 và được tính vào dự báo cuối kỳ ở Mục \ref{sec:t4-compare}.
 
 \begin{table}[H]
 \centering\small
 \caption{Các mốc trước và sau CR-05}\label{tab:t3-cr05-milestones}
-\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}p{.15\linewidth}p{.15\linewidth}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.30\linewidth}>{\RaggedRight\arraybackslash}p{.15\linewidth}>{\RaggedRight\arraybackslash}p{.15\linewidth}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \textbf{Mốc} & \textbf{V1.0} & \textbf{V2.0} & \textbf{Thực tế}\\\midrule
 CP2 -- hoàn thành I2 & 19/11 & 19/11 & 18/11\\
@@ -135,8 +135,8 @@ CP6 -- demo, viva & 03/12 & Theo lịch giảng viên & Theo lịch giảng viê
 
 \subsubsubsection{Kết quả của quyết định}
 
-Ngay sau CR-05, năng lực nhóm còn giảm thêm $\approx$ 35,4 giờ vì thành viên BA không tham gia từ I2 (AR9). Hai sự kiện cộng dồn là lý do nhóm phải thu gọn nghiệm thu thay vì chỉ làm song song. Các biện pháp fast-tracking có hiệu quả ở giai đoạn phát triển: backend I2 hoàn thành trong một đợt ngày 12/11, backend I3 xong ngày 18/11 (sớm 2 ngày so với ngày bắt đầu theo V1.0), hệ thống được tích hợp và triển khai đúng hạn 25/11. Cái giá phải trả là: một số lỗi chỉ được phát hiện ở đợt rà soát tích hợp 25/11 (Mục \ref{sec:t3-deploy}), kiểm thử nghiệm thu trên cloud và thử nghiệm người dùng bị cắt giảm, và các CR chưa được khách hàng phê duyệt chính thức.
+Ngay sau CR-05, năng lực nhóm còn giảm thêm khoảng 35,4 giờ vì thành viên BA không tham gia từ I2 (AR9). Hai sự kiện cộng dồn buộc nhóm phải thu gọn nghiệm thu, vì chỉ làm song song là không đủ. Các biện pháp fast-tracking có hiệu quả ở giai đoạn phát triển: backend I2 hoàn thành trong một đợt ngày 12/11, backend I3 xong ngày 18/11 (sớm 2 ngày so với ngày bắt đầu theo V1.0), hệ thống được tích hợp và triển khai đúng hạn 25/11. Đổi lại, một số lỗi chỉ được phát hiện ở đợt rà soát tích hợp 25/11 (Mục \ref{sec:t3-deploy}), kiểm thử nghiệm thu trên cloud và thử nghiệm người dùng bị cắt giảm, và các CR chưa được khách hàng phê duyệt chính thức.
 
 \subsubsubsection{So sánh với dự báo rủi ro}
 
-AR10 dự báo thay đổi từ giảng viên sẽ \textbf{tăng khối lượng} hoặc đổi yêu cầu ($h = 12$ giờ), với phương án dự phòng là dùng quỹ giờ dự phòng. Thực tế thay đổi \textbf{giảm thời gian} mà không đổi khối lượng: quỹ giờ dự phòng vẫn còn nhưng không còn thời gian để dùng. Bài học là quỹ dự phòng cần tách thành hai loại, dự phòng công sức và dự phòng thời gian, và buffer thời gian không nên dồn hết vào cuối dự án (Mục \ref{sec:t4-lessons}).
+AR10 dự báo thay đổi từ giảng viên sẽ làm tăng khối lượng hoặc đổi yêu cầu ($h = 12$ giờ), với phương án dự phòng là dùng quỹ giờ dự phòng. Thực tế, thay đổi làm giảm thời gian mà không đổi khối lượng: quỹ giờ dự phòng vẫn còn nhưng không còn thời gian để dùng. Bài học là quỹ dự phòng cần tách thành hai loại, dự phòng công sức và dự phòng thời gian, và buffer thời gian không nên dồn hết vào cuối dự án (Mục \ref{sec:t4-lessons}).
